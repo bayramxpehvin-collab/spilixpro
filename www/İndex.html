@@ -17,6 +17,7 @@
 html,body{min-height:100%;background:var(--bg);color:var(--text);font-family:var(--font);font-size:14px;overflow-x:hidden}
 .app{max-width:1560px;margin:0 auto;padding:12px;display:flex;flex-direction:column;gap:12px}
 
+/* ÜST BAR */
 .topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
   background:linear-gradient(135deg,#101827,#0b1220);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
 .brand{display:flex;align-items:center;gap:10px}
@@ -54,6 +55,7 @@ select:focus,input:focus{border-color:var(--cyan)}
 .btn.sm{padding:6px 9px;font-size:11.5px;border-radius:7px}
 .btn.load{background:rgba(168,85,247,.16);border-color:rgba(168,85,247,.5);color:#c4a5ff}
 
+/* TARAMA ÇUBUĞU */
 .scanbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
   background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:10px 14px}
 .scan-settings{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
@@ -65,6 +67,7 @@ select:focus,input:focus{border-color:var(--cyan)}
 .progress{height:8px;border-radius:5px;background:#1b2a42;overflow:hidden;border:1px solid #22304a}
 .progress i{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--cyan),var(--green));transition:width .3s}
 
+/* İSTASYON HAREKET UYARISI */
 .station-prompt{
   display:none; flex-direction:column; gap:10px;
   background:linear-gradient(135deg, rgba(245,158,11,.13), rgba(16,23,36,.95));
@@ -83,6 +86,7 @@ select:focus,input:focus{border-color:var(--cyan)}
 .prompt-sub{font-size:12px;color:#cfe2f5;line-height:1.45;margin-top:2px}
 .prompt-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding-left:46px}
 
+/* KPI */
 .kpi-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
 .kpi{background:linear-gradient(145deg,#111a2b,#0c1422);border:1px solid var(--line);border-radius:12px;
   padding:11px 13px;position:relative;overflow:hidden}
@@ -93,6 +97,7 @@ select:focus,input:focus{border-color:var(--cyan)}
 .kpi-v small{font-size:11px;color:var(--muted);font-weight:500}
 .kpi-s{font-size:10.5px;color:var(--dim);margin-top:4px}
 
+/* ANA IZGARA */
 .main-grid{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(320px,1fr);gap:12px}
 .col{display:flex;flex-direction:column;gap:12px;min-width:0}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:12px 14px}
@@ -101,10 +106,12 @@ select:focus,input:focus{border-color:var(--cyan)}
   text-transform:uppercase;color:#bcd4ea}
 .panel-title svg{color:var(--cyan);width:15px;height:15px}
 
+/* CANLI GRAFİK */
 .chart-box{position:relative;width:100%;height:220px;background:#060a12;border:1px solid #172338;
   border-radius:10px;overflow:hidden}
 .chart-box canvas{display:block;width:100%;height:100%}
 
+/* VISUALIZER 3D / TREASURE BOX STİLİ */
 .viz-frame{background:#000;border:2px solid #2b3b55;border-radius:10px;padding:6px;display:flex;
   flex-direction:column;gap:6px}
 .viz-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
@@ -136,6 +143,7 @@ select:focus,input:focus{border-color:var(--cyan)}
 .viz-options input[type="checkbox"]{accent-color:var(--cyan)}
 .viz-options input[type="range"]{width:90px;accent-color:var(--cyan)}
 
+/* AI PANELİ */
 .ai-panel{border-color:rgba(0,229,255,.26)}
 .ai-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
 .ai-hero{display:flex;align-items:center;gap:12px;background:#0a1220;border:1px solid var(--line);
@@ -178,6 +186,7 @@ select:focus,input:focus{border-color:var(--cyan)}
 .stat-row:last-child{border-bottom:0;padding-bottom:0}
 .stat-row b{font-family:var(--mono);color:var(--cyan)}
 
+/* GEÇMİŞ */
 .table-wrap{max-height:260px;overflow:auto;border:1px solid var(--line);border-radius:9px;background:#070c15}
 table{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:11.5px;min-width:620px}
 thead{position:sticky;top:0;background:#101a2c;z-index:2}
@@ -230,7 +239,7 @@ tr.weak td:first-child{box-shadow:inset 3px 0 var(--amber)}
     </div>
     <div class="actions">
       <div class="pill" id="statusPill"><span class="dot" id="statusDot"></span><span id="statusText">Hazır</span></div>
-      <select id="portSelect" title="Eşleşmiş HC-06 Bluetooth cihazı"></select>
+      <select id="portSelect" title="Eşleşmiş HC-06 Bluetooth Cihazı"></select>
       <button class="btn sm" id="btnConnect">Bağlan</button>
       <button class="btn sm demo" id="btnDemo">Demo</button>
       <button class="btn sm start" id="btnStart">Başlat</button>
@@ -463,18 +472,23 @@ tr.weak td:first-child{box-shadow:inset 3px 0 var(--amber)}
     field: null,
     lastAi: null,
     scanSummary: null,
+
     startStation: 6,
     spacing: 4,
     count: 8,
     per: 5,
     station: 6,
+
     scan: { active: false, mode: 'idle', idx: 0, at: 0 },
+
     demo: false,
     demoInterval: null,
     demoVals: [],
+
     connected: false,
     port: '',
     transport: 'none',
+
     surfaceMode: '2d',
     optContour: true,
     optSmooth: true,
@@ -579,13 +593,16 @@ tr.weak td:first-child{box-shadow:inset 3px 0 var(--amber)}
   function updateProgress() {
     const total = state.count * state.per;
     const mode = state.scan.mode;
+
     let done = 0;
     if (mode === 'idle') done = 0;
     else if (mode === 'scanning' || mode === 'paused') {
       done = state.scan.idx * state.per + state.scan.at;
     } else if (mode === 'finished') done = total;
+
     const pct = total > 0 ? clamp((done / total) * 100, 0, 100) : 0;
     $('scanProgressBar').style.width = pct.toFixed(1) + '%';
+
     if (mode === 'scanning') {
       const remain = Math.max(0, state.per - state.scan.at);
       $('scanProgressText').textContent =
@@ -635,27 +652,32 @@ tr.weak td:first-child{box-shadow:inset 3px 0 var(--amber)}
     state.station = state.startStation;
     state.field = buildField();
     state.hover = null;
+
     hidePrompt();
     updateButtons();
     $('btnDemo').classList.remove('active');
+
     updateKPIs({ a0: 0, a1: 0, d: 0, g: 0, station: state.station });
     renderAIPlaceholder();
     updateHistoryTable();
     drawLiveChart();
     drawSurface();
     updateProgress();
+
     $('vizTopRight').textContent = 'Tarama bekleniyor...';
     $('sbSearch').textContent = '0.00 m';
     $('sbMeasure').textContent = '0.00 m';
     $('sbDepth').textContent = '0.00 m / 0.00 m';
     $('sbSig').textContent = '0.00 V';
     $('sbX').textContent = 'X: 0'; $('sbY').textContent = 'Y: 0'; $('sbZ').textContent = 'Z: 0';
+
     if (!silent) toast('Temizlendi', 'Tüm ölçümler ve harita sıfırlandı.', 'info');
   }
 
   function startScan(useDemo) {
     readConfig();
     clearReadings(true);
+
     state.scan = { active: true, mode: 'scanning', idx: 0, at: 0 };
     state.station = state.startStation;
     state.demo = !!useDemo;
@@ -670,8 +692,8 @@ tr.weak td:first-child{box-shadow:inset 3px 0 var(--amber)}
       state.demo = true;
       $('btnDemo').classList.add('active');
       state.demoVals = buildDemoValues(state.count);
-      setStatus('demo', 'DEMO • Bluetooth bağlı değil');
-      toast('Bluetooth Bağlı Değil', 'Tarama demo modunda simüle ediliyor.', 'warning');
+      setStatus('demo', 'DEMO • Port bağlı değil');
+      toast('Port Bağlı Değil', 'Tarama demo modunda simüle ediliyor.', 'warning');
     }
 
     updateButtons();
@@ -680,6 +702,7 @@ tr.weak td:first-child{box-shadow:inset 3px 0 var(--amber)}
     hidePrompt();
 
     if (state.demo) startDemoInterval();
+
     toast('Tarama Başladı',
       `İstasyon 1/${state.count} • Merkez ${state.station.toFixed(1)} m • ${state.per} ölçüm alınacak.`,
       'info');
@@ -708,21 +731,26 @@ tr.weak td:first-child{box-shadow:inset 3px 0 var(--amber)}
   function pauseForStakeMove() {
     stopDemoInterval();
     state.scan.mode = 'paused';
+
     const idx = state.scan.idx;
     const curDist = state.station;
     const isLast = idx >= state.count - 1;
 
     if (isLast) {
       setStatus('wait', 'Son istasyon tamamlandı');
-      showPrompt('paused',
+      showPrompt(
+        'paused',
         `Son İstasyon (${idx + 1}/${state.count}) Tamamlandı`,
-        `${curDist.toFixed(1)} m merkezli ölçümler alındı. "Taramayı Bitir" ile özet raporu görebilir veya aynı yeri tekrar tarayabilirsin.`);
+        `${curDist.toFixed(1)} m merkezli ölçümler alındı. "Taramayı Bitir" ile özet raporu görebilir veya aynı yeri tekrar tarayabilirsin.`
+      );
     } else {
       const nextDist = state.startStation + (idx + 1) * state.spacing;
       setStatus('wait', 'Kazık hareketi bekleniyor');
-      showPrompt('paused',
+      showPrompt(
+        'paused',
         `İstasyon ${idx + 1}/${state.count} Tamamlandı (${curDist.toFixed(1)} m)`,
-        `Kazıkları ${state.spacing} m ileri çakın (yeni merkez ${nextDist.toFixed(1)} m), her kazığın dibine tuzlu su dökün. Hazır olunca "Sonraki İstasyon" butonuna basın.`);
+        `Kazıkları ${state.spacing} m ileri çakın (yeni merkez ${nextDist.toFixed(1)} m), her kazığın dibine tuzlu su dökün. Hazır olunca "Sonraki İstasyon" butonuna basın.`
+      );
       if (state.demo) {
         $('promptSub').textContent += ' (Demo modunda butona basarak taşıma simülasyonunu görebilirsin.)';
       }
@@ -733,20 +761,27 @@ tr.weak td:first-child{box-shadow:inset 3px 0 var(--amber)}
 
   function continueNextStation() {
     if (state.scan.mode !== 'paused') return;
-    if (state.scan.idx >= state.count - 1) { finishScan(); return; }
+    if (state.scan.idx >= state.count - 1) {
+      finishScan();
+      return;
+    }
     state.scan.idx++;
     state.scan.at = 0;
     state.station = state.startStation + state.scan.idx * state.spacing;
     state.scan.mode = 'scanning';
+
     hidePrompt();
     updateButtons();
     updateProgress();
     updateKPIs({ a0: 0, a1: 0, d: 0, g: 0, station: state.station });
+
     setStatus(state.demo ? 'demo' : 'bt',
       `${state.demo ? 'DEMO' : 'BT'} • İstasyon ${state.scan.idx + 1}/${state.count} taranıyor`);
+
     toast('Yeni İstasyon Başladı',
       `İstasyon ${state.scan.idx + 1}/${state.count} • Merkez ${state.station.toFixed(1)} m • ${state.per} ölçüm alınıyor.`,
       'info');
+
     if (state.demo) startDemoInterval();
   }
 
@@ -754,8 +789,10 @@ tr.weak td:first-child{box-shadow:inset 3px 0 var(--amber)}
     if (state.scan.mode !== 'paused') return;
     const st = state.station.toFixed(2);
     state.readings = state.readings.filter(r => Math.abs(Number(r.station) - Number(st)) > 0.01);
+
     state.scan.at = 0;
     state.scan.mode = 'scanning';
+
     hidePrompt();
     updateButtons();
     updateProgress();
@@ -763,11 +800,14 @@ tr.weak td:first-child{box-shadow:inset 3px 0 var(--amber)}
     drawSurface();
     updateHistoryTable();
     drawLiveChart();
+
     setStatus(state.demo ? 'demo' : 'bt',
       `İstasyon ${state.scan.idx + 1} tekrar taranıyor`);
+
     toast('İstasyon Tekrar Taranıyor',
       `${state.station.toFixed(1)} m noktasında ${state.per} yeni ölçüm alınıyor.`,
       'info');
+
     if (state.demo) startDemoInterval();
   }
 
@@ -777,13 +817,20 @@ tr.weak td:first-child{box-shadow:inset 3px 0 var(--amber)}
     state.scan.mode = 'finished';
     state.scan.active = false;
     $('btnDemo').classList.remove('active');
+
     updateButtons();
     updateProgress();
+
     const summary = buildScanSummary();
     state.scanSummary = summary;
     renderScanSummary(summary);
+
     setStatus('off', 'Tarama Tamamlandı');
-    showPrompt('done', 'Tarama Tamamlandı', summary.shortText);
+    showPrompt(
+      'done',
+      'Tarama Tamamlandı',
+      summary.shortText
+    );
     toast('Tarama Tamamlandı', summary.shortText, summary.severity || 'info');
   }
 
@@ -794,20 +841,41 @@ tr.weak td:first-child{box-shadow:inset 3px 0 var(--amber)}
     $('btnDemo').classList.remove('active');
     state.scan.mode = 'idle';
     state.scan.active = false;
+
     hidePrompt();
     updateButtons();
     updateProgress();
+
     setStatus(state.connected ? 'bt' : 'off',
       state.connected ? 'Bluetooth Bağlı • Durduruldu' : 'Durduruldu');
     toast('Durduruldu', 'Tarama durduruldu. Mevcut veriler korunuyor.', 'warning');
   }
 
+  /* =========================================================
+     VERİ İŞLEME
+     ========================================================= */
   function handleReading(r) {
-    if (state.scan.mode !== 'scanning') return;
     const g = Number(r.g ?? 0);
     const a0 = Number(r.a0 ?? 0);
     const a1 = Number(r.a1 ?? 0);
     const d = Number(r.d ?? (a0 - a1));
+
+    // HER ZAMAN canlı KPI güncelle (idle'da da)
+    $('kA0').textContent = a0.toFixed(3);
+    $('kA1').textContent = a1.toFixed(3);
+    $('kDiff').textContent = d.toFixed(3);
+    $('kG').textContent = g.toFixed(2);
+    $('kPos').textContent = Number(state.station).toFixed(1);
+
+    // BOOST değerini A0 alt yazısına yaz
+    const a0Kpi = $('kA0').closest('.kpi');
+    if (a0Kpi) {
+      const sub = a0Kpi.querySelector('.kpi-s');
+      if (sub) sub.textContent = 'Boost: ' + (a0 * 11).toFixed(1) + ' V';
+    }
+
+    if (state.scan.mode !== 'scanning') return;
+
     const item = {
       ts: Date.now(),
       a0: +a0.toFixed(4),
@@ -817,19 +885,26 @@ tr.weak td:first-child{box-shadow:inset 3px 0 var(--amber)}
       station: +state.station.toFixed(2),
       transport: state.demo ? 'demo' : 'bluetooth'
     };
+
     state.readings.push(item);
     if (state.readings.length > 5000) state.readings.shift();
+
     state.scan.at++;
-    updateKPIs(item);
+
     const ai = computeAI(item);
     state.lastAi = ai;
     updateAIPanel(ai);
     updateHistoryTable();
     drawLiveChart();
+
     state.field = buildField();
     drawSurface();
-    if (state.scan.at >= state.per) pauseForStakeMove();
-    else updateProgress();
+
+    if (state.scan.at >= state.per) {
+      pauseForStakeMove();
+    } else {
+      updateProgress();
+    }
   }
 
   function updateKPIs(r) {
@@ -860,6 +935,7 @@ tr.weak td:first-child{box-shadow:inset 3px 0 var(--amber)}
     lctx.clearRect(0, 0, W, H);
     lctx.fillStyle = '#060a12';
     lctx.fillRect(0, 0, W, H);
+
     const slice = state.readings.slice(-70);
     if (!slice.length) {
       lctx.fillStyle = '#3a5170';
@@ -868,9 +944,11 @@ tr.weak td:first-child{box-shadow:inset 3px 0 var(--amber)}
       lctx.fillText('Veri bekleniyor — Başlat veya Demo', W / 2, H / 2);
       return;
     }
+
     const padL = 42, padR = 12, padT = 14, padB = 22;
     const pw = W - padL - padR;
     const ph = H - padT - padB;
+
     const vals = slice.map(r => Number(r.g) || 0);
     const st = robustStats(vals);
     let minV = Math.min(...vals, st.median - 1);
@@ -878,6 +956,7 @@ tr.weak td:first-child{box-shadow:inset 3px 0 var(--amber)}
     if (maxV - minV < 0.8) { maxV += 0.4; minV -= 0.4; }
     const padV = (maxV - minV) * 0.12;
     minV -= padV; maxV += padV;
+
     const xOf = (i) => padL + (slice.length <= 1 ? pw / 2 : (i / (slice.length - 1)) * pw);
     const yOf = (v) => padT + ph - ((v - minV) / (maxV - minV)) * ph;
 
@@ -892,6 +971,7 @@ tr.weak td:first-child{box-shadow:inset 3px 0 var(--amber)}
       const v = maxV - (i / 4) * (maxV - minV);
       lctx.fillText(v.toFixed(1) + 'V', padL - 5, y + 3);
     }
+
     const medY = yOf(st.median);
     lctx.strokeStyle = 'rgba(168,85,247,0.75)';
     lctx.setLineDash([5, 5]);
@@ -929,6 +1009,7 @@ tr.weak td:first-child{box-shadow:inset 3px 0 var(--amber)}
       lctx.fillStyle = z >= 2.4 ? '#ef4444' : z <= -2.4 ? '#3b82f6' : Math.abs(z) >= 1.35 ? '#f59e0b' : '#00e5ff';
       lctx.fill();
     });
+
     $('chartMeta').textContent = `Son ${slice.length} ölçüm • Ref: ${st.median.toFixed(2)} V • σ: ${st.sigma.toFixed(2)} V`;
   }
 
@@ -941,6 +1022,7 @@ tr.weak td:first-child{box-shadow:inset 3px 0 var(--amber)}
     }
     const vals = state.readings.slice(-200).map(r => Number(r.g) || 0);
     const st = robustStats(vals);
+
     tbody.innerHTML = list.map((r, i) => {
       const z = (r.g - st.median) / st.sigma;
       const cls = z >= 2.4 ? 'high' : z <= -2.4 ? 'low' : Math.abs(z) >= 1.35 ? 'weak' : '';
@@ -974,9 +1056,13 @@ tr.weak td:first-child{box-shadow:inset 3px 0 var(--amber)}
       mean: avg(o.vals),
       count: o.vals.length
     })).sort((a, b) => a.station - b.station);
+
     if (!arr.length) return [];
     const st = robustStats(arr.map(s => s.mean));
-    return arr.map(s => ({ ...s, z: (s.mean - st.median) / st.sigma }));
+    return arr.map(s => ({
+      ...s,
+      z: (s.mean - st.median) / st.sigma
+    }));
   }
 
   function buildField() {
@@ -984,6 +1070,7 @@ tr.weak td:first-child{box-shadow:inset 3px 0 var(--amber)}
     const field = new Float32Array(NX * NY);
     const stations = groupStations();
     const maxDepth = Math.max(1.5, state.spacing * 0.75);
+
     if (!stations.length) {
       return {
         NX, NY, field, minDist: state.station, maxDist: state.station + state.spacing,
@@ -991,10 +1078,12 @@ tr.weak td:first-child{box-shadow:inset 3px 0 var(--amber)}
         baseline: 0, sigma: 1, stations: [], count: 0, pseudoSpatial: true
       };
     }
+
     const vals = stations.map(s => s.mean);
     const st = robustStats(vals);
     const base = st.median;
     const sigma = Math.max(st.std, Math.abs(base) * 0.02, 0.08);
+
     const minDist = Math.min(...stations.map(s => s.station));
     const maxDist = Math.max(...stations.map(s => s.station));
     const spanDist = Math.max(state.spacing * 0.5, maxDist - minDist);
@@ -1004,9 +1093,11 @@ tr.weak td:first-child{box-shadow:inset 3px 0 var(--amber)}
       const fy = (iy + 0.5) / NY;
       const depthAtt = Math.exp(-Math.pow((fy - 0.52) / 0.36, 2));
       const wY = 0.35 + 0.65 * depthAtt;
+
       for (let ix = 0; ix < NX; ix++) {
         const fx = (ix + 0.5) / NX;
         const dist = minDist + fx * spanDist;
+
         let wSum = 0, zSum = 0;
         for (let k = 0; k < stations.length; k++) {
           const sd = stations[k];
@@ -1016,12 +1107,17 @@ tr.weak td:first-child{box-shadow:inset 3px 0 var(--amber)}
           zSum += w * sd.z;
         }
         let zLoc = wSum > 0 ? zSum / wSum : 0;
+
         const cx = (fx - 0.5) * 2;
         const cy = (fy - 0.46) * 2;
         const radial = Math.exp(-(cx * cx * 2.2 + cy * cy * 3.0));
+
         let v = zLoc * wY;
-        if (single) v = stations[0].z * radial * 0.9;
-        else v += 0.08 * radial * (zLoc >= 0 ? 1 : -0.6);
+        if (single) {
+          v = stations[0].z * radial * 0.9;
+        } else {
+          v += 0.08 * radial * (zLoc >= 0 ? 1 : -0.6);
+        }
         field[iy * NX + ix] = clamp(v, -3.5, 3.8);
       }
     }
@@ -1064,6 +1160,7 @@ tr.weak td:first-child{box-shadow:inset 3px 0 var(--amber)}
   function computeAI(reading) {
     const stations = groupStations();
     const g = Number(reading.g) || 0;
+
     if (!stations.length) {
       return {
         type: 'normal', title: 'Veri Bekleniyor', sub: 'Ölçüm yok.', desc: '',
@@ -1071,13 +1168,17 @@ tr.weak td:first-child{box-shadow:inset 3px 0 var(--amber)}
         depth: state.spacing / 2, stations: 0, severity: 'info'
       };
     }
+
     const vals = stations.map(s => s.mean);
     const st = robustStats(vals);
     const base = st.median;
     const sigma = Math.max(st.std, Math.abs(base) * 0.015, 0.06);
+
     const curKey = Number(reading.station || state.station || 0).toFixed(2);
     const curGroup = stations.find(s => s.station.toFixed(2) === curKey) || {
-      station: Number(reading.station || 0), mean: g, count: 1
+      station: Number(reading.station || 0),
+      mean: g,
+      count: 1
     };
     const z = (curGroup.mean - base) / sigma;
     const stationCount = stations.length;
@@ -1192,27 +1293,33 @@ tr.weak td:first-child{box-shadow:inset 3px 0 var(--amber)}
   function updateAIPanel(ai) {
     if (!ai) { renderAIPlaceholder(); return; }
     state.lastAi = ai;
+
     $('aiScore').textContent = ai.score;
     $('kScore').textContent = ai.score;
     $('kScoreLabel').textContent =
       ai.type === 'void' ? 'BOŞLUK / MEZAR' :
       ai.type === 'metal' ? 'METAL / SU' :
       ai.type === 'weak' ? 'Zayıf Anomali' : 'Normal Toprak';
+
     const badge = $('aiBadge');
     badge.className = 'badge ' + (ai.type === 'void' || ai.type === 'metal' || ai.type === 'weak' ? ai.type : '');
     badge.textContent =
       ai.type === 'void' ? 'YÜKSEK DİRENÇ • BOŞLUK' :
       ai.type === 'metal' ? 'DÜŞÜK DİRENÇ • METAL/SU' :
       ai.type === 'weak' ? 'ZAYIF ANOMALİ' : 'NORMAL TOPRAK';
+
     $('aiTitle').textContent = ai.title;
     $('aiSub').textContent = ai.sub;
     $('aiDesc').textContent = ai.desc;
+
     $('aiConfTxt').textContent = ai.conf + '%';
     $('aiConfBar').style.width = ai.conf + '%';
+
     $('aiScore').style.color =
       ai.type === 'void' ? '#ff6b6b' :
       ai.type === 'metal' ? '#60a5fa' :
       ai.type === 'weak' ? '#fbbf24' : '#4ade80';
+
     const arc = $('gaugeArc');
     const circ = 251.2;
     arc.style.strokeDashoffset = String(circ * (1 - ai.score / 100));
@@ -1220,16 +1327,20 @@ tr.weak td:first-child{box-shadow:inset 3px 0 var(--amber)}
       ai.type === 'void' ? '#ef4444' :
       ai.type === 'metal' ? '#3b82f6' :
       ai.type === 'weak' ? '#f59e0b' : '#22c55e';
+
     $('aiAdvice').innerHTML = (ai.advice || []).map(a => `<li>${a}</li>`).join('');
+
     $('aiZ').textContent = (ai.z >= 0 ? '+' : '') + Number(ai.z).toFixed(2) + 'σ';
     $('aiBase').textContent = Number(ai.base).toFixed(2) + ' V';
     $('aiDepth').textContent = Number(ai.depth).toFixed(1) + ' m';
+
     const st = robustStats(state.readings.map(r => Number(r.g) || 0));
     $('stMean').textContent = (st.median || 0).toFixed(3) + ' V';
     $('stStd').textContent = (st.sigma || 0).toFixed(4) + ' V';
     $('stZ').textContent = (ai.z >= 0 ? '+' : '') + Number(ai.z).toFixed(2) + ' σ';
     $('stCount').textContent = state.readings.length;
     $('stStations').textContent = ai.stations || 0;
+
     $('vizTopRight').textContent = `Hedef: ${Number(ai.depth).toFixed(1)}m • Skor: ${ai.score}/100`;
   }
 
@@ -1237,14 +1348,17 @@ tr.weak td:first-child{box-shadow:inset 3px 0 var(--amber)}
     const stations = groupStations();
     const vals = stations.map(s => s.mean);
     const st = robustStats(vals);
+
     if (!stations.length) {
       return { shortText: 'Ölçüm alınamadı.', severity: 'warning', ai: null };
     }
+
     let best = stations[0], worst = stations[0];
     stations.forEach(s => {
       if (s.z > best.z) best = s;
       if (s.z < worst.z) worst = s;
     });
+
     const absBest = Math.max(Math.abs(best.z), Math.abs(worst.z));
     let type = 'normal';
     let title = 'Tarama Tamamlandı — Belirgin Anomali Yok';
@@ -1288,10 +1402,12 @@ tr.weak td:first-child{box-shadow:inset 3px 0 var(--amber)}
         severity = score >= 82 ? 'critical' : 'warning';
       }
     }
+
     const shortText =
       type === 'void' ? `En güçlü boşluk adayı: ${best.station.toFixed(1)} m • ${best.mean.toFixed(2)} V (+${best.z.toFixed(1)}σ)` :
       type === 'metal' ? `En güçlü metal/su adayı: ${worst.station.toFixed(1)} m • ${worst.mean.toFixed(2)} V (${worst.z.toFixed(1)}σ)` :
       'Belirgin anomali yok. Tüm istasyonlar normal aralıkta.';
+
     const ai = {
       type, title, sub, desc, advice, score, conf, severity,
       z: type === 'metal' ? worst.z : best.z,
@@ -1300,6 +1416,7 @@ tr.weak td:first-child{box-shadow:inset 3px 0 var(--amber)}
       depth: +(state.spacing / 2).toFixed(1),
       stations: stations.length
     };
+
     return { shortText, severity, ai, best, worst };
   }
 
@@ -1326,6 +1443,7 @@ tr.weak td:first-child{box-shadow:inset 3px 0 var(--amber)}
     const H = surfaceCanvas.clientHeight || 340;
     sctx.fillStyle = '#000';
     sctx.fillRect(0, 0, W, H);
+
     const field = state.field;
     if (!field || !field.stations || !field.stations.length) {
       sctx.fillStyle = '#37516f';
@@ -1334,6 +1452,7 @@ tr.weak td:first-child{box-shadow:inset 3px 0 var(--amber)}
       sctx.fillText('Yeraltı kesiti bekleniyor — Başlat veya Demo', W / 2, H / 2);
       return;
     }
+
     if (state.surfaceMode === '2d') drawSurface2D(W, H, field);
     else drawSurface3D(W, H, field);
   }
@@ -1352,11 +1471,13 @@ tr.weak td:first-child{box-shadow:inset 3px 0 var(--amber)}
 
   function drawSurface2D(W, H, field) {
     const { plotX, plotY, plotW, plotH } = plotGeom(W, H);
+
     const off = document.createElement('canvas');
     off.width = field.NX;
     off.height = field.NY;
     const octx = off.getContext('2d');
     const img = octx.createImageData(field.NX, field.NY);
+
     for (let iy = 0; iy < field.NY; iy++) {
       for (let ix = 0; ix < field.NX; ix++) {
         const z = field.field[iy * field.NX + ix];
@@ -1369,6 +1490,7 @@ tr.weak td:first-child{box-shadow:inset 3px 0 var(--amber)}
       }
     }
     octx.putImageData(img, 0, 0);
+
     sctx.save();
     sctx.imageSmoothingEnabled = true;
     sctx.imageSmoothingQuality = 'high';
@@ -1464,6 +1586,7 @@ tr.weak td:first-child{box-shadow:inset 3px 0 var(--amber)}
       const x = plotX + fx * plotW;
       const txt = st.mean.toFixed(1) + 'V';
       const col = st.z >= 2.4 ? '#ff5c5c' : st.z <= -2.4 ? '#5ca8ff' : Math.abs(st.z) >= 1.35 ? '#ffd166' : '#cfe6f7';
+
       sctx.font = 'bold 10px monospace';
       const tw = sctx.measureText(txt).width + 8;
       const bx = clamp(x - tw / 2, plotX + 2, plotX + plotW - tw - 2);
@@ -1476,6 +1599,7 @@ tr.weak td:first-child{box-shadow:inset 3px 0 var(--amber)}
       sctx.fillStyle = col;
       sctx.textAlign = 'left';
       sctx.fillText(txt, bx + 4, by + 10);
+
       sctx.fillStyle = col;
       sctx.beginPath();
       sctx.arc(x, plotY + plotH - 5, 3, 0, Math.PI * 2);
@@ -1519,6 +1643,7 @@ tr.weak td:first-child{box-shadow:inset 3px 0 var(--amber)}
         sctx.fillStyle = '#fff';
         sctx.textAlign = 'left';
         sctx.fillText(label, bx + 7, by + 13);
+
         sctx.strokeStyle = isHigh ? 'rgba(255,77,77,0.75)' : 'rgba(96,165,250,0.75)';
         sctx.beginPath();
         sctx.arc(x, y, 7, 0, Math.PI * 2);
@@ -1533,6 +1658,7 @@ tr.weak td:first-child{box-shadow:inset 3px 0 var(--amber)}
       sctx.beginPath();
       sctx.arc(hx, hy, 8, 0, Math.PI * 2);
       sctx.stroke();
+
       sctx.font = '10.5px monospace';
       const txt = state.hover.label;
       const tw = sctx.measureText(txt).width + 12;
@@ -1553,7 +1679,8 @@ tr.weak td:first-child{box-shadow:inset 3px 0 var(--amber)}
     sctx.fillText(
       field.pseudoSpatial ? 'Tek istasyon — canlı' :
       `${stations.length} istasyon • ${field.count} ölçüm`,
-      plotX + 4, plotY + plotH + 28);
+      plotX + 4, plotY + plotH + 28
+    );
   }
 
   function drawSurface3D(W, H, field) {
@@ -1562,29 +1689,41 @@ tr.weak td:first-child{box-shadow:inset 3px 0 var(--amber)}
     const stepY = Math.max(2, Math.floor(NY / 16));
     const cols = Math.floor((NX - 1) / stepX) + 1;
     const rows = Math.floor((NY - 1) / stepY) + 1;
+
     const pts = [];
     const width = 10.5, depth = 7.5;
     const cx = W / 2, cy = H / 2 + 26;
     const fov = Math.min(W, H) * 0.92;
+
     const cosY = Math.cos(state.rotY), sinY = Math.sin(state.rotY);
     const cosX = Math.cos(state.rotX), sinX = Math.sin(state.rotX);
+
     for (let r = 0; r < rows; r++) {
       for (let c = 0; c < cols; c++) {
         const ix = Math.min(NX - 1, c * stepX);
         const iy = Math.min(NY - 1, r * stepY);
         const z = field.field[iy * NX + ix];
+
         const x = (c / (cols - 1) - 0.5) * width;
         const y = -z * 0.72;
         const zc = (r / (rows - 1) - 0.5) * depth;
+
         const x1 = x * cosY - zc * sinY;
         const z1 = x * sinY + zc * cosY;
         const y2 = y * cosX - z1 * sinX;
         const z2 = y * sinX + z1 * cosX;
+
         const dist = 16 / state.zoom;
         const persp = fov / (dist + z2);
-        pts.push({ sx: cx + x1 * persp, sy: cy + y2 * persp - 6, z2, z });
+        pts.push({
+          sx: cx + x1 * persp,
+          sy: cy + y2 * persp - 6,
+          z2,
+          z
+        });
       }
     }
+
     const quads = [];
     for (let r = 0; r < rows - 1; r++) {
       for (let c = 0; c < cols - 1; c++) {
@@ -1593,19 +1732,25 @@ tr.weak td:first-child{box-shadow:inset 3px 0 var(--amber)}
         const p01 = pts[(r + 1) * cols + c];
         const p11 = pts[(r + 1) * cols + c + 1];
         const avgZ = (p00.z2 + p10.z2 + p01.z2 + p11.z2) / 4;
-        quads.push({ p00, p10, p01, p11, avgZ, zVal: (p00.z + p10.z + p01.z + p11.z) / 4 });
+        quads.push({
+          p00, p10, p01, p11, avgZ,
+          zVal: (p00.z + p10.z + p01.z + p11.z) / 4
+        });
       }
     }
     quads.sort((a, b) => b.avgZ - a.avgZ);
+
     for (const q of quads) {
       const [cr, cg, cb] = samplePalette(zToNorm(q.zVal));
       const dx1 = q.p10.sx - q.p00.sx, dy1 = q.p10.sy - q.p00.sy;
       const dx2 = q.p01.sx - q.p00.sx, dy2 = q.p01.sy - q.p00.sy;
       const cross = dx1 * dy2 - dy1 * dx2;
       const shade = clamp(0.82 + (cross / 1800), 0.62, 1.18);
+
       const rr = clamp(Math.round(cr * shade), 0, 255);
       const gg = clamp(Math.round(cg * shade), 0, 255);
       const bb = clamp(Math.round(cb * shade), 0, 255);
+
       sctx.beginPath();
       sctx.moveTo(q.p00.sx, q.p00.sy);
       sctx.lineTo(q.p10.sx, q.p10.sy);
@@ -1620,6 +1765,7 @@ tr.weak td:first-child{box-shadow:inset 3px 0 var(--amber)}
         sctx.stroke();
       }
     }
+
     const stations = field.stations || [];
     const span = field.spanDist || 1;
     const frontRow = rows - 1;
@@ -1641,6 +1787,7 @@ tr.weak td:first-child{box-shadow:inset 3px 0 var(--amber)}
       sctx.textAlign = 'left';
       sctx.fillText(txt, bx + 4, by + 10);
     });
+
     sctx.fillStyle = 'rgba(200,235,255,0.75)';
     sctx.font = '10.5px monospace';
     sctx.textAlign = 'left';
@@ -1648,11 +1795,11 @@ tr.weak td:first-child{box-shadow:inset 3px 0 var(--amber)}
   }
 
   /* =========================================================
-     HC-06 BLUETOOTH
+     HC-06 BLUETOOTH (bluetoothSerial)
      ========================================================= */
   const BT = window.bluetoothSerial;
 
-  function listDevices() {
+  function listBtDevices() {
     const sel = $('portSelect');
     if (!BT) {
       sel.innerHTML = '<option value="">Bluetooth eklentisi yok</option>';
@@ -1705,7 +1852,6 @@ tr.weak td:first-child{box-shadow:inset 3px 0 var(--amber)}
           '\n',
           (data) => {
             if (state.demo) return;
-            if (state.scan.mode !== 'scanning') return;
             const raw = String(data).trim();
             if (!raw.startsWith('{')) return;
             let obj;
@@ -1747,19 +1893,20 @@ tr.weak td:first-child{box-shadow:inset 3px 0 var(--amber)}
      JSON İÇE YÜKLE
      ========================================================= */
   function loadJsonReadings(rawText) {
-    let arr;
-    try { arr = JSON.parse(rawText); }
+    let parsed;
+    try { parsed = JSON.parse(rawText); }
     catch (e) {
       toast('JSON Hatası', 'Dosya geçerli JSON değil.', 'critical');
       return;
     }
 
-    if (!Array.isArray(arr)) {
-      if (arr && Array.isArray(arr.readings)) arr = arr.readings;
-      else {
-        toast('JSON Hatası', 'Dosyada readings dizisi yok.', 'critical');
-        return;
-      }
+    let arr = null;
+    if (Array.isArray(parsed)) arr = parsed;
+    else if (parsed && Array.isArray(parsed.readings)) arr = parsed.readings;
+
+    if (!arr) {
+      toast('JSON Hatası', 'Dosyada readings dizisi yok.', 'critical');
+      return;
     }
 
     const clean = [];
@@ -1866,34 +2013,148 @@ tr.weak td:first-child{box-shadow:inset 3px 0 var(--amber)}
     reader.readAsText(file);
   }
 
-  /* =========================================================
-     OLAY BAĞLAMALARI + BAŞLANGIÇ
-     ========================================================= */
+  function exportJSON() {
+    const stations = groupStations();
+    const payload = {
+      device: 'Spilx Delta ERT',
+      version: '3.0',
+      exportedAt: new Date().toISOString(),
+      scan: {
+        startStation: state.startStation,
+        spacing: state.spacing,
+        stationsCount: state.count,
+        perStation: state.per,
+        mode: state.scan.mode,
+        completedStations: stations.length,
+        totalReadings: state.readings.length,
+        stationMeans: stations.map(s => ({
+          station: s.station, mean: +s.mean.toFixed(3), z: +s.z.toFixed(2), count: s.count
+        })),
+        summary: state.lastAi
+      },
+      readings: state.readings
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    const stamp = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19);
+    a.href = url;
+    a.download = `spilx_delta_ert_${stamp}.json`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    toast('JSON Kaydedildi', `${state.readings.length} ölçüm dosyaya aktarıldı.`, 'info');
+  }
+
+  function bindSurfaceEvents() {
+    const c = surfaceCanvas;
+
+    c.addEventListener('pointerdown', (e) => {
+      if (state.surfaceMode !== '3d') return;
+      state.dragging = true;
+      state.lastX = e.clientX;
+      state.lastY = e.clientY;
+      try { c.setPointerCapture(e.pointerId); } catch (err) {}
+    });
+
+    c.addEventListener('pointermove', (e) => {
+      const rect = c.getBoundingClientRect();
+      const mx = e.clientX - rect.left;
+      const my = e.clientY - rect.top;
+
+      if (state.surfaceMode === '3d') {
+        if (state.dragging) {
+          const dx = e.clientX - state.lastX;
+          const dy = e.clientY - state.lastY;
+          state.lastX = e.clientX;
+          state.lastY = e.clientY;
+          state.rotY += dx * 0.009;
+          state.rotX = clamp(state.rotX + dy * 0.006, 0.18, 1.35);
+          drawSurface();
+        }
+        return;
+      }
+
+      const field = state.field;
+      if (!field || !field.stations || !field.stations.length) return;
+
+      const W = c.clientWidth, H = c.clientHeight;
+      const { plotX, plotY, plotW, plotH } = plotGeom(W, H);
+
+      if (mx < plotX || mx > plotX + plotW || my < plotY || my > plotY + plotH) {
+        if (state.hover) {
+          state.hover = null;
+          drawSurface();
+        }
+        return;
+      }
+
+      const fx = (mx - plotX) / plotW;
+      const fy = (my - plotY) / plotH;
+      const ix = clamp(Math.floor(fx * field.NX), 0, field.NX - 1);
+      const iy = clamp(Math.floor(fy * field.NY), 0, field.NY - 1);
+      const z = field.field[iy * field.NX + ix];
+      const dist = field.minDist + fx * field.spanDist;
+      const depth = fy * field.maxDepth;
+      const approxV = field.baseline + z * field.sigma;
+
+      state.hover = {
+        x: mx, y: my,
+        label: `${dist.toFixed(1)}m • ${depth.toFixed(1)}m • ${approxV.toFixed(2)}V (${z >= 0 ? '+' : ''}${z.toFixed(1)}σ)`
+      };
+
+      $('sbSearch').textContent = dist.toFixed(2) + ' m';
+      $('sbMeasure').textContent = (state.readings.length * 0.25).toFixed(2) + ' m';
+      $('sbDepth').textContent = depth.toFixed(2) + ' m / ' + field.maxDepth.toFixed(2) + ' m';
+      $('sbSig').textContent = approxV.toFixed(2) + ' V';
+      $('sbX').textContent = 'X: ' + Math.round(fx * 100);
+      $('sbY').textContent = 'Y: ' + Math.round(fy * 100);
+      $('sbZ').textContent = 'Z: ' + Math.round(z * 10);
+
+      drawSurface();
+    });
+
+    const endDrag = () => { state.dragging = false; };
+    c.addEventListener('pointerup', endDrag);
+    c.addEventListener('pointercancel', endDrag);
+
+    c.addEventListener('wheel', (e) => {
+      if (state.surfaceMode !== '3d') return;
+      e.preventDefault();
+      state.zoom = clamp(state.zoom * (e.deltaY < 0 ? 1.1 : 0.9), 0.5, 2.5);
+      drawSurface();
+    }, { passive: false });
+  }
+
   function bindEvents() {
     $('btnConnect').addEventListener('click', () => {
       if (state.connected) disconnectBt();
       else connectBtDevice();
     });
-
-    $('btnDemo').addEventListener('click', () => startScan(true));
-    $('btnStart').addEventListener('click', () => startScan(false));
+    $('btnDemo').addEventListener('click', () => {
+      if (state.scan.mode === 'scanning' || state.scan.mode === 'paused') return;
+      startScan(true);
+    });
+    $('btnStart').addEventListener('click', () => {
+      if (state.scan.mode === 'scanning' || state.scan.mode === 'paused') return;
+      startScan(false);
+    });
     $('btnStop').addEventListener('click', stopScan);
     $('btnClear').addEventListener('click', () => clearReadings(false));
+    $('btnExport').addEventListener('click', exportJSON);
 
+    // JSON İçe Yükle
     $('btnLoad').addEventListener('click', () => $('fileInput').click());
     $('fileInput').addEventListener('change', handleFileSelect);
 
-    $('btnExport').addEventListener('click', () => {
-      const blob = new Blob([JSON.stringify(state.readings, null, 2)], { type: 'application/json' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = 'spilx-ert-' + Date.now() + '.json';
-      document.body.appendChild(a);
-      a.click();
-      setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 100);
+    $('btnApplyCfg').addEventListener('click', () => {
+      readConfig();
+      state.station = state.startStation;
+      updateProgress();
+      toast('Ayarlar Uygulandı', `${state.count} istasyon, ${state.spacing} m aralık, ${state.per} ölçüm/ist.`, 'info');
     });
 
-    $('btnApplyCfg').addEventListener('click', () => { readConfig(); updateProgress(); });
     $('btnNextStation').addEventListener('click', continueNextStation);
     $('btnRescanStation').addEventListener('click', rescanCurrentStation);
     $('btnFinishScan').addEventListener('click', () => {
@@ -1920,69 +2181,12 @@ tr.weak td:first-child{box-shadow:inset 3px 0 var(--amber)}
     $('optSmooth').addEventListener('change', (e) => { state.optSmooth = e.target.checked; state.field = buildField(); drawSurface(); });
     $('optContrast').addEventListener('input', (e) => { state.optContrast = Number(e.target.value); drawSurface(); });
 
-    surfaceCanvas.addEventListener('pointerdown', (e) => {
-      if (state.surfaceMode !== '3d') return;
-      state.dragging = true;
-      state.lastX = e.clientX;
-      state.lastY = e.clientY;
-      try { surfaceCanvas.setPointerCapture(e.pointerId); } catch (_) {}
-    });
-    surfaceCanvas.addEventListener('pointermove', (e) => {
-      if (state.surfaceMode === '3d') {
-        if (!state.dragging) return;
-        const dx = e.clientX - state.lastX;
-        const dy = e.clientY - state.lastY;
-        state.lastX = e.clientX;
-        state.lastY = e.clientY;
-        state.rotY += dx * 0.008;
-        state.rotX = clamp(state.rotX + dy * 0.008, 0.15, 1.25);
-        drawSurface();
-      } else {
-        const rect = surfaceCanvas.getBoundingClientRect();
-        const W = surfaceCanvas.clientWidth;
-        const H = surfaceCanvas.clientHeight;
-        const mx = e.clientX - rect.left;
-        const my = e.clientY - rect.top;
-        const { plotX, plotY, plotW, plotH } = plotGeom(W, H);
-        if (mx < plotX || mx > plotX + plotW || my < plotY || my > plotY + plotH || !state.field) {
-          state.hover = null;
-          drawSurface();
-          return;
-        }
-        const fx = (mx - plotX) / plotW;
-        const fy = (my - plotY) / plotH;
-        const field = state.field;
-        const ix = clamp(Math.round(fx * (field.NX - 1)), 0, field.NX - 1);
-        const iy = clamp(Math.round(fy * (field.NY - 1)), 0, field.NY - 1);
-        const z = field.field[iy * field.NX + ix];
-        const dist = field.minDist + fx * field.spanDist;
-        const depth = fy * field.maxDepth;
-        state.hover = {
-          x: mx, y: my,
-          label: `${dist.toFixed(1)}m • ${depth.toFixed(1)}m • ${z >= 0 ? '+' : ''}${z.toFixed(2)}σ`
-        };
-        drawSurface();
-      }
-    });
-    surfaceCanvas.addEventListener('pointerup', () => { state.dragging = false; });
-    surfaceCanvas.addEventListener('pointercancel', () => { state.dragging = false; });
-    surfaceCanvas.addEventListener('pointerleave', () => {
-      if (state.surfaceMode === '2d') {
-        state.hover = null;
-        drawSurface();
-      }
-    });
-    surfaceCanvas.addEventListener('wheel', (e) => {
-      if (state.surfaceMode !== '3d') return;
-      e.preventDefault();
-      state.zoom = clamp(state.zoom * (e.deltaY > 0 ? 0.92 : 1.08), 0.5, 3);
-      drawSurface();
-    }, { passive: false });
-
     window.addEventListener('resize', () => {
       resizeLiveCanvas();
       resizeSurfaceCanvas();
     });
+
+    bindSurfaceEvents();
   }
 
   function init() {
@@ -1997,13 +2201,13 @@ tr.weak td:first-child{box-shadow:inset 3px 0 var(--amber)}
     drawSurface();
 
     if (window.bluetoothSerial) {
-      listDevices();
+      listBtDevices();
       setStatus('off', 'Bluetooth hazır — HC-06 seç');
     } else {
       setStatus('off', 'Bluetooth eklentisi aranıyor...');
       setTimeout(() => {
         if (window.bluetoothSerial) {
-          listDevices();
+          listBtDevices();
           setStatus('off', 'Bluetooth hazır — HC-06 seç');
         } else {
           setStatus('off', 'Bluetooth eklentisi bulunamadı');
