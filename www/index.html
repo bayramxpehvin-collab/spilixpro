@@ -17,7 +17,6 @@
 html,body{min-height:100%;background:var(--bg);color:var(--text);font-family:var(--font);font-size:14px;overflow-x:hidden}
 .app{max-width:1560px;margin:0 auto;padding:12px;display:flex;flex-direction:column;gap:12px}
 
-/* ÜST BAR */
 .topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
   background:linear-gradient(135deg,#101827,#0b1220);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
 .brand{display:flex;align-items:center;gap:10px}
@@ -55,7 +54,6 @@ select:focus,input:focus{border-color:var(--cyan)}
 .btn.sm{padding:6px 9px;font-size:11.5px;border-radius:7px}
 .btn.load{background:rgba(168,85,247,.16);border-color:rgba(168,85,247,.5);color:#c4a5ff}
 
-/* TARAMA ÇUBUĞU */
 .scanbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
   background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:10px 14px}
 .scan-settings{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
@@ -67,7 +65,6 @@ select:focus,input:focus{border-color:var(--cyan)}
 .progress{height:8px;border-radius:5px;background:#1b2a42;overflow:hidden;border:1px solid #22304a}
 .progress i{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--cyan),var(--green));transition:width .3s}
 
-/* İSTASYON HAREKET UYARISI */
 .station-prompt{
   display:none; flex-direction:column; gap:10px;
   background:linear-gradient(135deg, rgba(245,158,11,.13), rgba(16,23,36,.95));
@@ -86,7 +83,6 @@ select:focus,input:focus{border-color:var(--cyan)}
 .prompt-sub{font-size:12px;color:#cfe2f5;line-height:1.45;margin-top:2px}
 .prompt-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding-left:46px}
 
-/* KPI */
 .kpi-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
 .kpi{background:linear-gradient(145deg,#111a2b,#0c1422);border:1px solid var(--line);border-radius:12px;
   padding:11px 13px;position:relative;overflow:hidden}
@@ -97,7 +93,6 @@ select:focus,input:focus{border-color:var(--cyan)}
 .kpi-v small{font-size:11px;color:var(--muted);font-weight:500}
 .kpi-s{font-size:10.5px;color:var(--dim);margin-top:4px}
 
-/* ANA IZGARA */
 .main-grid{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(320px,1fr);gap:12px}
 .col{display:flex;flex-direction:column;gap:12px;min-width:0}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:12px 14px}
@@ -106,12 +101,10 @@ select:focus,input:focus{border-color:var(--cyan)}
   text-transform:uppercase;color:#bcd4ea}
 .panel-title svg{color:var(--cyan);width:15px;height:15px}
 
-/* CANLI GRAFİK */
 .chart-box{position:relative;width:100%;height:220px;background:#060a12;border:1px solid #172338;
   border-radius:10px;overflow:hidden}
 .chart-box canvas{display:block;width:100%;height:100%}
 
-/* VISUALIZER 3D / TREASURE BOX STİLİ */
 .viz-frame{background:#000;border:2px solid #2b3b55;border-radius:10px;padding:6px;display:flex;
   flex-direction:column;gap:6px}
 .viz-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
@@ -143,7 +136,12 @@ select:focus,input:focus{border-color:var(--cyan)}
 .viz-options input[type="checkbox"]{accent-color:var(--cyan)}
 .viz-options input[type="range"]{width:90px;accent-color:var(--cyan)}
 
-/* AI PANELİ */
+.viz-readout{margin-top:8px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.readout{background:#0a1220;border:1px solid #1b2a42;border-radius:7px;padding:6px 8px}
+.readout span{display:block;font-size:9px;color:var(--dim);text-transform:uppercase;letter-spacing:.5px}
+.readout b{font-family:var(--mono);font-size:12px;color:#dcecfb}
+.readout.hi b{color:#ffd166}
+
 .ai-panel{border-color:rgba(0,229,255,.26)}
 .ai-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
 .ai-hero{display:flex;align-items:center;gap:12px;background:#0a1220;border:1px solid var(--line);
@@ -186,7 +184,24 @@ select:focus,input:focus{border-color:var(--cyan)}
 .stat-row:last-child{border-bottom:0;padding-bottom:0}
 .stat-row b{font-family:var(--mono);color:var(--cyan)}
 
-/* GEÇMİŞ */
+.anomaly-box{margin-top:10px;border-radius:9px;border:1px solid rgba(0,229,255,.25);
+  background:linear-gradient(135deg, rgba(0,229,255,.05), rgba(10,18,32,.95));
+  padding:9px 11px;display:flex;flex-direction:column;gap:6px}
+.anomaly-box.empty{border-style:dashed;border-color:rgba(130,150,180,.3);background:#0a1220}
+.anomaly-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.anomaly-title{font-size:11px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:#bcd4ea}
+.anomaly-imp{font-size:10px;font-weight:800;padding:2px 7px;border-radius:5px;letter-spacing:.6px}
+.anomaly-imp.crit{background:rgba(239,68,68,.18);color:#ff8585;border:1px solid rgba(239,68,68,.45)}
+.anomaly-imp.value{background:rgba(245,158,11,.18);color:#ffd166;border:1px solid rgba(245,158,11,.45)}
+.anomaly-imp.important{background:rgba(59,130,246,.18);color:#8cc2ff;border:1px solid rgba(59,130,246,.45)}
+.anomaly-imp.simple{background:rgba(34,197,94,.16);color:#6ee7a0;border:1px solid rgba(34,197,94,.4)}
+.anomaly-body{font-size:11.5px;color:#d5e6f7;line-height:1.45}
+.anomaly-body b{color:var(--cyan);font-family:var(--mono)}
+.anomaly-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:2px}
+.am{background:#0a1220;border:1px solid #1b2a42;border-radius:6px;padding:5px 7px}
+.am span{display:block;font-size:9px;color:var(--dim);text-transform:uppercase;letter-spacing:.4px}
+.am b{font-family:var(--mono);font-size:11.5px;color:#dcecfb}
+
 .table-wrap{max-height:260px;overflow:auto;border:1px solid var(--line);border-radius:9px;background:#070c15}
 table{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:11.5px;min-width:620px}
 thead{position:sticky;top:0;background:#101a2c;z-index:2}
@@ -212,7 +227,7 @@ tr.weak td:first-child{box-shadow:inset 3px 0 var(--amber)}
   .kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
   .kpi-v{font-size:18px}
   .brand h1{font-size:14px}.brand p{font-size:8.5px}
-  .viz-stage{height:290px}.chart-box{height:185px}
+  .viz-stage{height:300px}.chart-box{height:185px}
   .mini-grid{grid-template-columns:repeat(2,1fr)}
   .btn{padding:7px 9px;font-size:11.5px}
   select,input{font-size:11.5px;padding:6px 7px}
@@ -220,6 +235,8 @@ tr.weak td:first-child{box-shadow:inset 3px 0 var(--amber)}
   .scan-settings input{width:50px}
   .prompt-actions{padding-left:0}
   .station-prompt{padding:11px}
+  .viz-readout{grid-template-columns:repeat(3,1fr)}
+  .anomaly-metrics{grid-template-columns:repeat(2,1fr)}
 }
 </style>
 </head>
@@ -253,8 +270,9 @@ tr.weak td:first-child{box-shadow:inset 3px 0 var(--amber)}
 
   <section class="scanbar">
     <div class="scan-settings">
-      <label>Başlangıç <input type="number" id="cfgStart" value="6" step="1" min="0"> m</label>
-      <label>Aralık <input type="number" id="cfgSpacing" value="4" step="0.5" min="1"> m</label>
+      <label>Başlangıç <input type="number" id="cfgStart" value="6" step="0.5" min="0"> m</label>
+      <label>Aralık (kazık) <input type="number" id="cfgSpacing" value="4" step="0.5" min="0.5"> m</label>
+      <label>Adım (istasyon) <input type="number" id="cfgStep" value="4" step="0.5" min="0.5"> m</label>
       <label>İstasyon <input type="number" id="cfgCount" value="8" step="1" min="2" max="30"></label>
       <label>Ölçüm/İst. <input type="number" id="cfgPer" value="5" step="1" min="1" max="30"></label>
       <button class="btn sm" id="btnApplyCfg">Uygula</button>
@@ -277,7 +295,7 @@ tr.weak td:first-child{box-shadow:inset 3px 0 var(--amber)}
       </div>
     </div>
     <div class="prompt-actions">
-      <button class="btn next" id="btnNextStation">Sonraki İstasyon (+4m)</button>
+      <button class="btn next" id="btnNextStation">Sonraki İstasyon</button>
       <button class="btn amber" id="btnRescanStation">Bu İstasyonu Tekrar Tara</button>
       <button class="btn" id="btnFinishScan">Taramayı Bitir</button>
     </div>
@@ -341,6 +359,14 @@ tr.weak td:first-child{box-shadow:inset 3px 0 var(--amber)}
             <span><span class="box" id="sbX">X: 0</span> <span class="box" id="sbY">Y: 0</span> <span class="box" id="sbZ">Z: 0</span></span>
           </div>
 
+          <div class="viz-readout">
+            <div class="readout"><span>Dokunulan X</span><b id="roX">—</b></div>
+            <div class="readout"><span>Derinlik</span><b id="roDepth">—</b></div>
+            <div class="readout hi"><span>Yaklaşık Gerilim</span><b id="roV">—</b></div>
+            <div class="readout"><span>Sapma (σ)</span><b id="roZ">—</b></div>
+            <div class="readout hi"><span>Tahmini Genişlik</span><b id="roWidth">—</b></div>
+          </div>
+
           <div class="viz-legend">
             <span>Düşük Direnç (Metal / Su)</span>
             <div class="viz-gradient"></div>
@@ -348,7 +374,7 @@ tr.weak td:first-child{box-shadow:inset 3px 0 var(--amber)}
           </div>
         </div>
         <div style="font-size:10.5px;color:var(--dim);margin-top:6px" id="vizHint">
-          2D'de harita üzerinde gezinerek değerleri okuyabilirsin. 3D'de sürükle-döndür, tekerlek/pinch ile yakınlaştır.
+          2D'de haritaya dokunarak X, derinlik, gerilim ve sapma okuyabilirsin. 3D'de sürükle-döndür, tekerlek/pinch ile yakınlaştır.
         </div>
       </div>
     </div>
@@ -392,12 +418,27 @@ tr.weak td:first-child{box-shadow:inset 3px 0 var(--amber)}
           <div class="mini"><span>Derinlik</span><b id="aiDepth">—</b></div>
         </div>
 
+        <div class="anomaly-box empty" id="anomalyBox">
+          <div class="anomaly-head">
+            <div class="anomaly-title">Tespit Edilen Yapı (Anomali Özeti)</div>
+            <span class="anomaly-imp simple" id="anomalyImp">BEKLİYOR</span>
+          </div>
+          <div class="anomaly-body" id="anomalyBody">
+            Tarama sürerken en güçlü aday burada sürekli güncellenir.
+          </div>
+          <div class="anomaly-metrics">
+            <div class="am"><span>Konum</span><b id="anomPos">—</b></div>
+            <div class="am"><span>Genişlik</span><b id="anomWidth">—</b></div>
+            <div class="am"><span>Derinlik</span><b id="anomDepth">—</b></div>
+          </div>
+        </div>
+
         <div class="guide">
           <b>Kısa Rehber:</b><br>
           • <b>Sarı / Turuncu / Kırmızı:</b> Yüksek direnç → boşluk, oda, mahzen, küp mezar, tünel, taş/kaya.<br>
           • <b>Mavi / Cyan:</b> Düşük direnç → metal cisim, su dolu boşluk, iletken kil.<br>
           • <b>Yeşil:</b> Normal toprak.<br>
-          • İstasyon bitince sistem durur; kazıkları taşıyıp <b>Sonraki İstasyon</b>'a bas.
+          • Derinlik ≈ Kazık Aralığı / 2. Sığ hedef için aralığı 1–2 m yap; istasyon adımı ayrı ayarlanır.
         </div>
       </div>
 
@@ -412,6 +453,7 @@ tr.weak td:first-child{box-shadow:inset 3px 0 var(--amber)}
           <div class="stat-row"><span>Medyan / Ortalama</span><b id="stMean">—</b></div>
           <div class="stat-row"><span>Standart Sapma (σ)</span><b id="stStd">—</b></div>
           <div class="stat-row"><span>Anlık Sapma (z)</span><b id="stZ">—</b></div>
+          <div class="stat-row"><span>Araştırma Derinliği (a/2)</span><b id="stDepth">—</b></div>
           <div class="stat-row"><span>Toplam Ölçüm</span><b id="stCount">0</b></div>
           <div class="stat-row"><span>İstasyon Sayısı</span><b id="stStations">0</b></div>
         </div>
@@ -474,7 +516,8 @@ tr.weak td:first-child{box-shadow:inset 3px 0 var(--amber)}
     scanSummary: null,
 
     startStation: 6,
-    spacing: 4,
+    spacing: 4,   // kazık aralığı a
+    step: 4,      // istasyon adımı s
     count: 8,
     per: 5,
     station: 6,
@@ -499,7 +542,8 @@ tr.weak td:first-child{box-shadow:inset 3px 0 var(--amber)}
     dragging: false,
     lastX: 0,
     lastY: 0,
-    hover: null
+    hover: null,
+    anomaly: null
   };
 
   function samplePalette(t) {
@@ -552,7 +596,7 @@ tr.weak td:first-child{box-shadow:inset 3px 0 var(--amber)}
     const m = state.scan.mode;
     $('btnStart').disabled = (m === 'scanning' || m === 'paused');
     $('btnStop').disabled = (m !== 'scanning' && m !== 'paused');
-    ['cfgStart', 'cfgSpacing', 'cfgCount', 'cfgPer', 'btnApplyCfg'].forEach(id => {
+    ['cfgStart','cfgSpacing','cfgStep','cfgCount','cfgPer','btnApplyCfg'].forEach(id => {
       const el = $(id);
       if (el) el.disabled = (m === 'scanning' || m === 'paused');
     });
@@ -576,6 +620,7 @@ tr.weak td:first-child{box-shadow:inset 3px 0 var(--amber)}
       $('btnRescanStation').style.display = '';
       $('btnFinishScan').textContent = 'Taramayı Bitir';
       $('btnFinishScan').className = 'btn';
+      $('btnNextStation').textContent = `Sonraki İstasyon (+${state.step} m)`;
     }
   }
   function hidePrompt() {
@@ -585,7 +630,8 @@ tr.weak td:first-child{box-shadow:inset 3px 0 var(--amber)}
 
   function readConfig() {
     state.startStation = Math.max(0, Number($('cfgStart').value) || 6);
-    state.spacing = Math.max(1, Number($('cfgSpacing').value) || 4);
+    state.spacing = Math.max(0.5, Number($('cfgSpacing').value) || 4);
+    state.step = Math.max(0.5, Number($('cfgStep').value) || state.spacing);
     state.count = clamp(Math.round(Number($('cfgCount').value) || 8), 2, 30);
     state.per = clamp(Math.round(Number($('cfgPer').value) || 5), 1, 30);
   }
@@ -609,7 +655,7 @@ tr.weak td:first-child{box-shadow:inset 3px 0 var(--amber)}
         `İstasyon ${state.scan.idx + 1}/${state.count} • Merkez ${state.station.toFixed(1)} m • Ölçüm ${state.scan.at}/${state.per}`;
       $('scanEta').textContent = `Bu istasyon: ~${remain} sn`;
     } else if (mode === 'paused') {
-      const nextDist = state.startStation + (state.scan.idx + 1) * state.spacing;
+      const nextDist = state.startStation + (state.scan.idx + 1) * state.step;
       $('scanProgressText').textContent =
         state.scan.idx < state.count - 1
           ? `İstasyon ${state.scan.idx + 1}/${state.count} tamamlandı • Sırada ${nextDist.toFixed(1)} m var`
@@ -648,6 +694,7 @@ tr.weak td:first-child{box-shadow:inset 3px 0 var(--amber)}
     state.readings = [];
     state.lastAi = null;
     state.scanSummary = null;
+    state.anomaly = null;
     state.scan = { active: false, mode: 'idle', idx: 0, at: 0 };
     state.station = state.startStation;
     state.field = buildField();
@@ -659,18 +706,14 @@ tr.weak td:first-child{box-shadow:inset 3px 0 var(--amber)}
 
     updateKPIs({ a0: 0, a1: 0, d: 0, g: 0, station: state.station });
     renderAIPlaceholder();
+    renderAnomalyBox(null);
     updateHistoryTable();
     drawLiveChart();
     drawSurface();
     updateProgress();
+    resetReadout();
 
     $('vizTopRight').textContent = 'Tarama bekleniyor...';
-    $('sbSearch').textContent = '0.00 m';
-    $('sbMeasure').textContent = '0.00 m';
-    $('sbDepth').textContent = '0.00 m / 0.00 m';
-    $('sbSig').textContent = '0.00 V';
-    $('sbX').textContent = 'X: 0'; $('sbY').textContent = 'Y: 0'; $('sbZ').textContent = 'Z: 0';
-
     if (!silent) toast('Temizlendi', 'Tüm ölçümler ve harita sıfırlandı.', 'info');
   }
 
@@ -700,11 +743,12 @@ tr.weak td:first-child{box-shadow:inset 3px 0 var(--amber)}
     updateProgress();
     updateKPIs({ a0: 0, a1: 0, d: 0, g: 0, station: state.station });
     hidePrompt();
+    $('btnNextStation').textContent = `Sonraki İstasyon (+${state.step} m)`;
 
     if (state.demo) startDemoInterval();
 
     toast('Tarama Başladı',
-      `İstasyon 1/${state.count} • Merkez ${state.station.toFixed(1)} m • ${state.per} ölçüm alınacak.`,
+      `İstasyon 1/${state.count} • Merkez ${state.station.toFixed(1)} m • Aralık ${state.spacing} m • Adım ${state.step} m`,
       'info');
   }
 
@@ -744,12 +788,12 @@ tr.weak td:first-child{box-shadow:inset 3px 0 var(--amber)}
         `${curDist.toFixed(1)} m merkezli ölçümler alındı. "Taramayı Bitir" ile özet raporu görebilir veya aynı yeri tekrar tarayabilirsin.`
       );
     } else {
-      const nextDist = state.startStation + (idx + 1) * state.spacing;
+      const nextDist = state.startStation + (idx + 1) * state.step;
       setStatus('wait', 'Kazık hareketi bekleniyor');
       showPrompt(
         'paused',
         `İstasyon ${idx + 1}/${state.count} Tamamlandı (${curDist.toFixed(1)} m)`,
-        `Kazıkları ${state.spacing} m ileri çakın (yeni merkez ${nextDist.toFixed(1)} m), her kazığın dibine tuzlu su dökün. Hazır olunca "Sonraki İstasyon" butonuna basın.`
+        `Kazıkları ${state.step} m ileri taşıyın (yeni merkez ${nextDist.toFixed(1)} m). Kazık aralığı ${state.spacing} m olarak sabit kalsın, diplere tuzlu su dökün.`
       );
       if (state.demo) {
         $('promptSub').textContent += ' (Demo modunda butona basarak taşıma simülasyonunu görebilirsin.)';
@@ -767,7 +811,7 @@ tr.weak td:first-child{box-shadow:inset 3px 0 var(--amber)}
     }
     state.scan.idx++;
     state.scan.at = 0;
-    state.station = state.startStation + state.scan.idx * state.spacing;
+    state.station = state.startStation + state.scan.idx * state.step;
     state.scan.mode = 'scanning';
 
     hidePrompt();
@@ -826,11 +870,7 @@ tr.weak td:first-child{box-shadow:inset 3px 0 var(--amber)}
     renderScanSummary(summary);
 
     setStatus('off', 'Tarama Tamamlandı');
-    showPrompt(
-      'done',
-      'Tarama Tamamlandı',
-      summary.shortText
-    );
+    showPrompt('done', 'Tarama Tamamlandı', summary.shortText);
     toast('Tarama Tamamlandı', summary.shortText, summary.severity || 'info');
   }
 
@@ -851,23 +891,18 @@ tr.weak td:first-child{box-shadow:inset 3px 0 var(--amber)}
     toast('Durduruldu', 'Tarama durduruldu. Mevcut veriler korunuyor.', 'warning');
   }
 
-  /* =========================================================
-     VERİ İŞLEME
-     ========================================================= */
   function handleReading(r) {
     const g = Number(r.g ?? 0);
     const a0 = Number(r.a0 ?? 0);
     const a1 = Number(r.a1 ?? 0);
     const d = Number(r.d ?? (a0 - a1));
 
-    // HER ZAMAN canlı KPI güncelle (idle'da da)
     $('kA0').textContent = a0.toFixed(3);
     $('kA1').textContent = a1.toFixed(3);
     $('kDiff').textContent = d.toFixed(3);
     $('kG').textContent = g.toFixed(2);
     $('kPos').textContent = Number(state.station).toFixed(1);
 
-    // BOOST değerini A0 alt yazısına yaz
     const a0Kpi = $('kA0').closest('.kpi');
     if (a0Kpi) {
       const sub = a0Kpi.querySelector('.kpi-s');
@@ -899,6 +934,7 @@ tr.weak td:first-child{box-shadow:inset 3px 0 var(--amber)}
 
     state.field = buildField();
     drawSurface();
+    updateAnomalySummary();
 
     if (state.scan.at >= state.per) {
       pauseForStakeMove();
@@ -914,6 +950,19 @@ tr.weak td:first-child{box-shadow:inset 3px 0 var(--amber)}
     $('kDiff').textContent = Number(r.d || 0).toFixed(3);
     $('kG').textContent = Number(r.g || 0).toFixed(2);
     $('kPos').textContent = Number(r.station ?? state.station).toFixed(1);
+  }
+
+  function resetReadout() {
+    $('sbSearch').textContent = '0.00 m';
+    $('sbMeasure').textContent = '0.00 m';
+    $('sbDepth').textContent = '0.00 m / ' + (state.spacing / 2).toFixed(2) + ' m';
+    $('sbSig').textContent = '0.00 V';
+    $('sbX').textContent = 'X: 0'; $('sbY').textContent = 'Y: 0'; $('sbZ').textContent = 'Z: 0';
+    $('roX').textContent = '—';
+    $('roDepth').textContent = '—';
+    $('roV').textContent = '—';
+    $('roZ').textContent = '—';
+    $('roWidth').textContent = '—';
   }
 
   const liveCanvas = $('liveCanvas');
@@ -1065,16 +1114,24 @@ tr.weak td:first-child{box-shadow:inset 3px 0 var(--amber)}
     }));
   }
 
+  // Araştırma derinliği: Wenner kuralı a/2 (kazık aralığına bağlı, adımdan bağımsız)
+  function researchDepth() {
+    return Math.max(0.25, state.spacing / 2);
+  }
+  function maxFieldDepth() {
+    return Math.max(1.0, state.spacing * 0.75);
+  }
+
   function buildField() {
     const NX = 42, NY = 30;
     const field = new Float32Array(NX * NY);
     const stations = groupStations();
-    const maxDepth = Math.max(1.5, state.spacing * 0.75);
+    const maxDepth = maxFieldDepth();
 
     if (!stations.length) {
       return {
-        NX, NY, field, minDist: state.station, maxDist: state.station + state.spacing,
-        spanDist: state.spacing, maxDepth,
+        NX, NY, field, minDist: state.station, maxDist: state.station + Math.max(state.step, state.spacing),
+        spanDist: Math.max(state.step, state.spacing), maxDepth,
         baseline: 0, sigma: 1, stations: [], count: 0, pseudoSpatial: true
       };
     }
@@ -1086,8 +1143,8 @@ tr.weak td:first-child{box-shadow:inset 3px 0 var(--amber)}
 
     const minDist = Math.min(...stations.map(s => s.station));
     const maxDist = Math.max(...stations.map(s => s.station));
-    const spanDist = Math.max(state.spacing * 0.5, maxDist - minDist);
     const single = stations.length === 1;
+    const spanDist = Math.max(state.spacing * 0.5, state.step, maxDist - minDist);
 
     for (let iy = 0; iy < NY; iy++) {
       const fy = (iy + 0.5) / NY;
@@ -1101,7 +1158,7 @@ tr.weak td:first-child{box-shadow:inset 3px 0 var(--amber)}
         let wSum = 0, zSum = 0;
         for (let k = 0; k < stations.length; k++) {
           const sd = stations[k];
-          const dx = (dist - sd.station) / Math.max(1.5, state.spacing * 0.75);
+          const dx = (dist - sd.station) / Math.max(state.spacing * 0.5, state.step);
           const w = 1 / (Math.pow(Math.abs(dx), 2.1) + 0.09);
           wSum += w;
           zSum += w * sd.z;
@@ -1160,12 +1217,13 @@ tr.weak td:first-child{box-shadow:inset 3px 0 var(--amber)}
   function computeAI(reading) {
     const stations = groupStations();
     const g = Number(reading.g) || 0;
+    const depth = researchDepth();
 
     if (!stations.length) {
       return {
         type: 'normal', title: 'Veri Bekleniyor', sub: 'Ölçüm yok.', desc: '',
         advice: [], score: 0, conf: 0, z: 0, base: 0, value: g,
-        depth: state.spacing / 2, stations: 0, severity: 'info'
+        depth, stations: 0, severity: 'info'
       };
     }
 
@@ -1206,7 +1264,7 @@ tr.weak td:first-child{box-shadow:inset 3px 0 var(--amber)}
       desc = 'Sabit ve yüksek gerilim okunuyor. Arazi taraması için jumperları çıkarıp 4 kazığı toprağa çakmalısın.';
       advice = [
         'Jumper kablolarını (R1↔R2, R3↔R4) çıkar.',
-        '4 kazığı 4 metre aralıkla toprağa çak.',
+        'Kazıkları seçili aralıkla toprağa çak.',
         'Kazık diplerine tuzlu su dök.',
         'Başlat butonuyla yeni taramayı başlat.'
       ];
@@ -1230,7 +1288,7 @@ tr.weak td:first-child{box-shadow:inset 3px 0 var(--amber)}
       advice = [
         'Aynı hattı 2 kez daha ölçerek anomalinin tekrarladığını doğrula.',
         '1–2 metre yandan paralel bir hat çekip yapının genişliğini bul.',
-        'Hedef derinlik yaklaşık ' + (state.spacing / 2).toFixed(1) + ' m; kazmadan önce ikinci hatla teyit et.'
+        'Hedef derinlik yaklaşık ' + depth.toFixed(1) + ' m; kazmadan önce ikinci hatla teyit et.'
       ];
       score = clamp(Math.round(68 + Math.abs(z) * 9 + (stationCount > 2 ? 7 : 0)), 65, 100);
       conf = clamp(Math.round(60 + stationCount * 4 + Math.abs(z) * 5), 65, 98);
@@ -1264,7 +1322,7 @@ tr.weak td:first-child{box-shadow:inset 3px 0 var(--amber)}
     return {
       type, title, sub, desc, advice, score, conf, severity,
       z: +z.toFixed(2), base: +base.toFixed(2), value: +curGroup.mean.toFixed(2),
-      depth: +(state.spacing / 2).toFixed(1), stations: stationCount
+      depth: +depth.toFixed(2), stations: stationCount
     };
   }
 
@@ -1286,6 +1344,7 @@ tr.weak td:first-child{box-shadow:inset 3px 0 var(--amber)}
     $('stMean').textContent = '—';
     $('stStd').textContent = '—';
     $('stZ').textContent = '—';
+    $('stDepth').textContent = researchDepth().toFixed(2) + ' m';
     $('stCount').textContent = '0';
     $('stStations').textContent = '0';
   }
@@ -1332,22 +1391,24 @@ tr.weak td:first-child{box-shadow:inset 3px 0 var(--amber)}
 
     $('aiZ').textContent = (ai.z >= 0 ? '+' : '') + Number(ai.z).toFixed(2) + 'σ';
     $('aiBase').textContent = Number(ai.base).toFixed(2) + ' V';
-    $('aiDepth').textContent = Number(ai.depth).toFixed(1) + ' m';
+    $('aiDepth').textContent = Number(ai.depth).toFixed(2) + ' m';
 
     const st = robustStats(state.readings.map(r => Number(r.g) || 0));
     $('stMean').textContent = (st.median || 0).toFixed(3) + ' V';
     $('stStd').textContent = (st.sigma || 0).toFixed(4) + ' V';
     $('stZ').textContent = (ai.z >= 0 ? '+' : '') + Number(ai.z).toFixed(2) + ' σ';
+    $('stDepth').textContent = researchDepth().toFixed(2) + ' m';
     $('stCount').textContent = state.readings.length;
     $('stStations').textContent = ai.stations || 0;
 
-    $('vizTopRight').textContent = `Hedef: ${Number(ai.depth).toFixed(1)}m • Skor: ${ai.score}/100`;
+    $('vizTopRight').textContent = `Derinlik: ${Number(ai.depth).toFixed(2)}m • Skor: ${ai.score}/100`;
   }
 
   function buildScanSummary() {
     const stations = groupStations();
     const vals = stations.map(s => s.mean);
     const st = robustStats(vals);
+    const depth = researchDepth();
 
     if (!stations.length) {
       return { shortText: 'Ölçüm alınamadı.', severity: 'warning', ai: null };
@@ -1360,6 +1421,7 @@ tr.weak td:first-child{box-shadow:inset 3px 0 var(--amber)}
     });
 
     const absBest = Math.max(Math.abs(best.z), Math.abs(worst.z));
+    const width = estimateWidth(stations);
     let type = 'normal';
     let title = 'Tarama Tamamlandı — Belirgin Anomali Yok';
     let sub = 'Tüm istasyonlar normal toprak aralığında.';
@@ -1413,16 +1475,92 @@ tr.weak td:first-child{box-shadow:inset 3px 0 var(--amber)}
       z: type === 'metal' ? worst.z : best.z,
       base: +st.median.toFixed(2),
       value: +(type === 'metal' ? worst.mean : best.mean).toFixed(2),
-      depth: +(state.spacing / 2).toFixed(1),
+      depth: +depth.toFixed(2),
       stations: stations.length
     };
 
-    return { shortText, severity, ai, best, worst };
+    return { shortText, severity, ai, best, worst, width };
+  }
+
+  function estimateWidth(stations) {
+    if (!stations.length) return 0;
+    const flagged = stations.filter(s => Math.abs(s.z) >= 1.35);
+    if (flagged.length === 0) return 0;
+    if (flagged.length === 1) return Math.max(state.spacing, state.step);
+    const minS = Math.min(...flagged.map(s => s.station));
+    const maxS = Math.max(...flagged.map(s => s.station));
+    return maxS - minS + Math.max(state.spacing, state.step);
   }
 
   function renderScanSummary(summary) {
     if (!summary || !summary.ai) { renderAIPlaceholder(); return; }
     updateAIPanel(summary.ai);
+  }
+
+  function updateAnomalySummary() {
+    const stations = groupStations();
+    if (!stations.length) { renderAnomalyBox(null); return; }
+
+    let best = stations[0];
+    stations.forEach(s => {
+      if (Math.abs(s.z) > Math.abs(best.z)) best = s;
+    });
+
+    const absZ = Math.abs(best.z);
+    const type = best.z >= 0 ? 'void' : 'metal';
+    const width = estimateWidth(stations);
+    const depth = researchDepth();
+
+    let importance = 'simple';
+    let impLabel = 'BASİT';
+    if (absZ >= 2.8) { importance = 'crit'; impLabel = 'KRİTİK / DEĞERLİ'; }
+    else if (absZ >= 2.4) { importance = 'value'; impLabel = 'ÖNEMLİ / DEĞERLİ'; }
+    else if (absZ >= 1.8) { importance = 'important'; impLabel = 'ÖNEMLİ'; }
+    else if (absZ >= 1.35) { importance = 'simple'; impLabel = 'ZAYIF / BASİT'; }
+
+    const anom = {
+      type,
+      z: best.z,
+      station: best.station,
+      mean: best.mean,
+      width: width,
+      depth,
+      importance,
+      impLabel
+    };
+    state.anomaly = anom;
+    renderAnomalyBox(anom);
+  }
+
+  function renderAnomalyBox(anom) {
+    const box = $('anomalyBox');
+    const imp = $('anomalyImp');
+    const body = $('anomalyBody');
+
+    if (!anom) {
+      box.classList.add('empty');
+      imp.className = 'anomaly-imp simple';
+      imp.textContent = 'BEKLİYOR';
+      body.textContent = 'Tarama sürerken en güçlü aday burada sürekli güncellenir.';
+      $('anomPos').textContent = '—';
+      $('anomWidth').textContent = '—';
+      $('anomDepth').textContent = '—';
+      return;
+    }
+
+    box.classList.remove('empty');
+    imp.className = 'anomaly-imp ' + anom.importance;
+    imp.textContent = anom.impLabel;
+
+    const isVoid = anom.z >= 0;
+    const sign = anom.z >= 0 ? '+' : '';
+    body.innerHTML = isVoid
+      ? `Yüksek direnç adayı: <b>${anom.station.toFixed(1)} m</b> • <b>${anom.mean.toFixed(2)} V</b> (${sign}${anom.z.toFixed(2)}σ). Kuru boşluk / taş duvar / mezar olabilir.`
+      : `Düşük direnç adayı: <b>${anom.station.toFixed(1)} m</b> • <b>${anom.mean.toFixed(2)} V</b> (${sign}${anom.z.toFixed(2)}σ). Metal / su / nemli bölge olabilir.`;
+
+    $('anomPos').textContent = anom.station.toFixed(1) + ' m';
+    $('anomWidth').textContent = anom.width > 0 ? '~' + anom.width.toFixed(1) + ' m' : '—';
+    $('anomDepth').textContent = '~' + anom.depth.toFixed(2) + ' m';
   }
 
   const surfaceCanvas = $('surfaceCanvas');
@@ -1566,7 +1704,7 @@ tr.weak td:first-child{box-shadow:inset 3px 0 var(--amber)}
       sctx.fillText(depth.toFixed(1) + 'm', plotX - 5, y + 3);
     }
 
-    const targetDepth = state.spacing / 2;
+    const targetDepth = researchDepth();
     if (targetDepth <= field.maxDepth) {
       const yT = plotY + (targetDepth / field.maxDepth) * plotH;
       sctx.strokeStyle = 'rgba(255,255,255,0.35)';
@@ -1575,7 +1713,7 @@ tr.weak td:first-child{box-shadow:inset 3px 0 var(--amber)}
       sctx.setLineDash([]);
       sctx.fillStyle = 'rgba(255,255,255,0.65)';
       sctx.textAlign = 'left';
-      sctx.fillText('Hedef ' + targetDepth.toFixed(1) + 'm', plotX + 4, yT - 4);
+      sctx.fillText('Hedef ' + targetDepth.toFixed(2) + 'm', plotX + 4, yT - 4);
     }
 
     const stations = field.stations || [];
@@ -1622,13 +1760,15 @@ tr.weak td:first-child{box-shadow:inset 3px 0 var(--amber)}
       stations.forEach(s => {
         if (Math.abs(s.z) > Math.abs(peak.z)) peak = s;
       });
-      if (Math.abs(peak.z) >= 1.8) {
+      if (Math.abs(peak.z) >= 1.35) {
         let fx = stations.length === 1 ? 0.5 : (peak.station - field.minDist) / span;
         fx = clamp(fx, 0.08, 0.92);
         const x = plotX + fx * plotW;
         const y = plotY + (targetDepth / field.maxDepth) * plotH;
         const isHigh = peak.z > 0;
-        const label = `${peak.mean.toFixed(1)}V • ${isHigh ? '+' : ''}${peak.z.toFixed(1)}σ`;
+        const widthEst = estimateWidth(stations);
+        const label = `${peak.mean.toFixed(1)}V • ${isHigh ? '+' : ''}${peak.z.toFixed(1)}σ` +
+          (widthEst > 0 ? ` • ~${widthEst.toFixed(1)}m` : '');
         sctx.font = 'bold 10.5px monospace';
         const tw = sctx.measureText(label).width + 14;
         const bx = clamp(x - tw / 2, plotX + 4, plotX + plotW - tw - 4);
@@ -1677,8 +1817,8 @@ tr.weak td:first-child{box-shadow:inset 3px 0 var(--amber)}
     sctx.font = '10px monospace';
     sctx.textAlign = 'left';
     sctx.fillText(
-      field.pseudoSpatial ? 'Tek istasyon — canlı' :
-      `${stations.length} istasyon • ${field.count} ölçüm`,
+      field.pseudoSpatial ? `Tek istasyon • Derinlik ${researchDepth().toFixed(2)}m` :
+      `${stations.length} istasyon • Aralık ${state.spacing}m • Adım ${state.step}m • ${field.count} ölçüm`,
       plotX + 4, plotY + plotH + 28
     );
   }
@@ -1794,9 +1934,6 @@ tr.weak td:first-child{box-shadow:inset 3px 0 var(--amber)}
     sctx.fillText('3D YÜZEY — Sürükle: Döndür • Tekerlek: Zoom', 12, H - 12);
   }
 
-  /* =========================================================
-     HC-06 BLUETOOTH (bluetoothSerial)
-     ========================================================= */
   const BT = window.bluetoothSerial;
 
   function listBtDevices() {
@@ -1889,9 +2026,6 @@ tr.weak td:first-child{box-shadow:inset 3px 0 var(--amber)}
     );
   }
 
-  /* =========================================================
-     JSON İÇE YÜKLE
-     ========================================================= */
   function loadJsonReadings(rawText) {
     let parsed;
     try { parsed = JSON.parse(rawText); }
@@ -1939,18 +2073,41 @@ tr.weak td:first-child{box-shadow:inset 3px 0 var(--amber)}
     state.scanSummary = null;
 
     const stations = [...new Set(clean.map(r => r.station))].sort((a, b) => a - b);
+
+    let step = state.step;
+    let spacing = state.spacing;
+
+    if (parsed && parsed.scan) {
+      if (Number.isFinite(Number(parsed.scan.spacing))) spacing = Number(parsed.scan.spacing);
+      if (Number.isFinite(Number(parsed.scan.step))) step = Number(parsed.scan.step);
+    }
+
     if (stations.length >= 2) {
-      state.startStation = stations[0];
-      state.station = stations[stations.length - 1];
       const diffs = [];
       for (let i = 1; i < stations.length; i++) diffs.push(stations[i] - stations[i - 1]);
-      state.spacing = avg(diffs) || 4;
+      const avgStep = avg(diffs) || state.step;
+      if (!parsed || !parsed.scan || !Number.isFinite(Number(parsed.scan.step))) {
+        step = avgStep;
+      }
+      if (!parsed || !parsed.scan || !Number.isFinite(Number(parsed.scan.spacing))) {
+        spacing = avgStep;
+      }
+      state.startStation = stations[0];
+      state.station = stations[stations.length - 1];
       state.count = stations.length;
     } else {
       state.startStation = stations[0] || 6;
       state.station = state.startStation;
       state.count = 1;
     }
+
+    state.spacing = Math.max(0.5, spacing);
+    state.step = Math.max(0.5, step);
+
+    $('cfgStart').value = state.startStation;
+    $('cfgSpacing').value = state.spacing;
+    $('cfgStep').value = state.step;
+    $('cfgCount').value = state.count;
 
     const perCounts = {};
     clean.forEach(r => {
@@ -1959,6 +2116,7 @@ tr.weak td:first-child{box-shadow:inset 3px 0 var(--amber)}
     });
     const perVals = Object.values(perCounts);
     state.per = perVals.length ? Math.round(avg(perVals)) : 5;
+    $('cfgPer').value = state.per;
 
     state.scan = {
       active: false,
@@ -1982,14 +2140,7 @@ tr.weak td:first-child{box-shadow:inset 3px 0 var(--amber)}
     updateButtons();
     updateProgress();
     hidePrompt();
-
-    $('sbSearch').textContent = state.startStation.toFixed(2) + ' m';
-    $('sbMeasure').textContent = stations.length + ' istasyon';
-    $('sbDepth').textContent = '0.00 m / ' + (state.spacing / 2).toFixed(2) + ' m';
-    $('sbSig').textContent = Number(last.g).toFixed(2) + ' V';
-    $('sbX').textContent = 'X: 0';
-    $('sbY').textContent = 'Y: ' + (state.spacing / 2).toFixed(1);
-    $('sbZ').textContent = 'Z: 0';
+    updateAnomalySummary();
 
     const summary = buildScanSummary();
     state.scanSummary = summary;
@@ -1997,7 +2148,7 @@ tr.weak td:first-child{box-shadow:inset 3px 0 var(--amber)}
 
     setStatus('demo', `JSON Yüklendi • ${clean.length} ölçüm • ${stations.length} istasyon`);
     toast('JSON Yüklendi',
-      `${clean.length} ölçüm, ${stations.length} istasyon • En yüksek: ${summary.shortText}`,
+      `${clean.length} ölçüm, ${stations.length} istasyon • Aralık ${state.spacing}m, Adım ${state.step}m`,
       summary.severity || 'info');
   }
 
@@ -2017,19 +2168,22 @@ tr.weak td:first-child{box-shadow:inset 3px 0 var(--amber)}
     const stations = groupStations();
     const payload = {
       device: 'Spilx Delta ERT',
-      version: '3.0',
+      version: '3.1',
       exportedAt: new Date().toISOString(),
       scan: {
         startStation: state.startStation,
         spacing: state.spacing,
+        step: state.step,
         stationsCount: state.count,
         perStation: state.per,
         mode: state.scan.mode,
+        researchDepth: researchDepth(),
         completedStations: stations.length,
         totalReadings: state.readings.length,
         stationMeans: stations.map(s => ({
           station: s.station, mean: +s.mean.toFixed(3), z: +s.z.toFixed(2), count: s.count
         })),
+        anomaly: state.anomaly,
         summary: state.lastAi
       },
       readings: state.readings
@@ -2101,7 +2255,7 @@ tr.weak td:first-child{box-shadow:inset 3px 0 var(--amber)}
 
       state.hover = {
         x: mx, y: my,
-        label: `${dist.toFixed(1)}m • ${depth.toFixed(1)}m • ${approxV.toFixed(2)}V (${z >= 0 ? '+' : ''}${z.toFixed(1)}σ)`
+        label: `${dist.toFixed(2)}m • ${depth.toFixed(2)}m • ${approxV.toFixed(2)}V (${z >= 0 ? '+' : ''}${z.toFixed(1)}σ)`
       };
 
       $('sbSearch').textContent = dist.toFixed(2) + ' m';
@@ -2111,6 +2265,13 @@ tr.weak td:first-child{box-shadow:inset 3px 0 var(--amber)}
       $('sbX').textContent = 'X: ' + Math.round(fx * 100);
       $('sbY').textContent = 'Y: ' + Math.round(fy * 100);
       $('sbZ').textContent = 'Z: ' + Math.round(z * 10);
+
+      $('roX').textContent = dist.toFixed(2) + ' m';
+      $('roDepth').textContent = depth.toFixed(2) + ' m';
+      $('roV').textContent = approxV.toFixed(2) + ' V';
+      $('roZ').textContent = (z >= 0 ? '+' : '') + z.toFixed(2) + ' σ';
+      const widthEst = state.anomaly ? state.anomaly.width : 0;
+      $('roWidth').textContent = widthEst > 0 ? '~' + widthEst.toFixed(1) + ' m' : '—';
 
       drawSurface();
     });
@@ -2125,6 +2286,38 @@ tr.weak td:first-child{box-shadow:inset 3px 0 var(--amber)}
       state.zoom = clamp(state.zoom * (e.deltaY < 0 ? 1.1 : 0.9), 0.5, 2.5);
       drawSurface();
     }, { passive: false });
+
+    c.addEventListener('pointerdown', (e) => {
+      if (state.surfaceMode !== '2d') return;
+      const rect = c.getBoundingClientRect();
+      const mx = e.clientX - rect.left;
+      const my = e.clientY - rect.top;
+      const field = state.field;
+      if (!field || !field.stations || !field.stations.length) return;
+      const W = c.clientWidth, H = c.clientHeight;
+      const { plotX, plotY, plotW, plotH } = plotGeom(W, H);
+      if (mx < plotX || mx > plotX + plotW || my < plotY || my > plotY + plotH) return;
+      const fx = (mx - plotX) / plotW;
+      const fy = (my - plotY) / plotH;
+      const ix = clamp(Math.floor(fx * field.NX), 0, field.NX - 1);
+      const iy = clamp(Math.floor(fy * field.NY), 0, field.NY - 1);
+      const z = field.field[iy * field.NX + ix];
+      const dist = field.minDist + fx * field.spanDist;
+      const depth = fy * field.maxDepth;
+      const approxV = field.baseline + z * field.sigma;
+
+      $('roX').textContent = dist.toFixed(2) + ' m';
+      $('roDepth').textContent = depth.toFixed(2) + ' m';
+      $('roV').textContent = approxV.toFixed(2) + ' V';
+      $('roZ').textContent = (z >= 0 ? '+' : '') + z.toFixed(2) + ' σ';
+      const widthEst = state.anomaly ? state.anomaly.width : 0;
+      $('roWidth').textContent = widthEst > 0 ? '~' + widthEst.toFixed(1) + ' m' : '—';
+      state.hover = {
+        x: mx, y: my,
+        label: `${dist.toFixed(2)}m • ${depth.toFixed(2)}m • ${approxV.toFixed(2)}V (${z >= 0 ? '+' : ''}${z.toFixed(1)}σ)`
+      };
+      drawSurface();
+    });
   }
 
   function bindEvents() {
@@ -2144,7 +2337,6 @@ tr.weak td:first-child{box-shadow:inset 3px 0 var(--amber)}
     $('btnClear').addEventListener('click', () => clearReadings(false));
     $('btnExport').addEventListener('click', exportJSON);
 
-    // JSON İçe Yükle
     $('btnLoad').addEventListener('click', () => $('fileInput').click());
     $('fileInput').addEventListener('change', handleFileSelect);
 
@@ -2152,7 +2344,11 @@ tr.weak td:first-child{box-shadow:inset 3px 0 var(--amber)}
       readConfig();
       state.station = state.startStation;
       updateProgress();
-      toast('Ayarlar Uygulandı', `${state.count} istasyon, ${state.spacing} m aralık, ${state.per} ölçüm/ist.`, 'info');
+      $('stDepth').textContent = researchDepth().toFixed(2) + ' m';
+      $('btnNextStation').textContent = `Sonraki İstasyon (+${state.step} m)`;
+      toast('Ayarlar Uygulandı',
+        `${state.count} istasyon • Kazık aralığı ${state.spacing} m • Adım ${state.step} m • Derinlik ${researchDepth().toFixed(2)} m`,
+        'info');
     });
 
     $('btnNextStation').addEventListener('click', continueNextStation);
@@ -2196,9 +2392,12 @@ tr.weak td:first-child{box-shadow:inset 3px 0 var(--amber)}
     updateButtons();
     updateProgress();
     renderAIPlaceholder();
+    renderAnomalyBox(null);
     updateHistoryTable();
     drawLiveChart();
     drawSurface();
+    resetReadout();
+    $('stDepth').textContent = researchDepth().toFixed(2) + ' m';
 
     if (window.bluetoothSerial) {
       listBtDevices();
