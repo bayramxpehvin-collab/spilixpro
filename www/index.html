@@ -521,7 +521,8 @@ tr.weak td:first-child{box-shadow:inset 3px 0 var(--amber)}
           • <b>Sarı / Turuncu / Kırmızı:</b> Yüksek direnç → boşluk, oda, mahzen, küp mezar, tünel, taş/kaya.<br>
           • <b>Mavi / Cyan:</b> Düşük direnç → metal cisim, su dolu boşluk, iletken kil.<br>
           • <b>Yeşil:</b> Normal toprak.<br>
-          • Derinlik ≈ Kazık Aralığı / 2. Sığ hedef için aralığı 1–2 m yap; istasyon adımı ayrı ayarlanır.
+          • Derinlik ≈ Kazık Aralığı / 2. Sığ hedef için aralığı 1–2 m yap; istasyon adımı ayrı ayarlanır.<br>
+          • <b>Not:</b> Akım sensörü olmadığı için rho_a/akım alanları “nominal” olarak işaretlenir.
         </div>
       </div>
 
@@ -537,8 +538,10 @@ tr.weak td:first-child{box-shadow:inset 3px 0 var(--amber)}
           <div class="stat-row"><span>Standart Sapma (σ)</span><b id="stStd">—</b></div>
           <div class="stat-row"><span>Anlık Sapma (z)</span><b id="stZ">—</b></div>
           <div class="stat-row"><span>Araştırma Derinliği (a/2)</span><b id="stDepth">—</b></div>
+          <div class="stat-row"><span>CV % (son istasyon)</span><b id="stCv">—</b></div>
           <div class="stat-row"><span>Toplam Ölçüm</span><b id="stCount">0</b></div>
           <div class="stat-row"><span>İstasyon Sayısı</span><b id="stStations">0</b></div>
+          <div class="stat-row"><span>Akım Kaynağı ( OFF  ) </span><b id="stCurrent">Nominal</b></div>
         </div>
       </div>
     </aside>
@@ -838,6 +841,8 @@ tr.weak td:first-child{box-shadow:inset 3px 0 var(--amber)}
     updateProgress();
     resetReadout();
 
+    $('stCv').textContent = '—';
+    $('stCurrent').textContent = 'Nominal';
     $('vizTopRight').textContent = 'Tarama bekleniyor...';
     if (!silent) toast('Temizlendi', 'Tüm ölçümler ve harita sıfırlandı.', 'info');
   }
@@ -1107,6 +1112,33 @@ tr.weak td:first-child{box-shadow:inset 3px 0 var(--amber)}
     }
   }
 
+  function currentStationCV() {
+    const st = Number(state.station || 0).toFixed(2);
+    const arr = state.readings
+      .filter(r => Number(r.station).toFixed(2) === st)
+      .map(r => Number(r.g))
+      .filter(Number.isFinite);
+    if (arr.length < 2) return null;
+    const m = avg(arr);
+    if (Math.abs(m) < 1e-9) return null;
+    const varr = arr.reduce((a, b) => a + Math.pow(b - m, 2), 0) / arr.length;
+    const sd = Math.sqrt(varr);
+    return (sd / Math.abs(m)) * 100;
+  }
+
+  function updateCvDisplay() {
+    const cv = currentStationCV();
+    if (cv === null) {
+      $('stCv').textContent = '—';
+      return;
+    }
+    $('stCv').textContent = cv.toFixed(1) + ' %';
+    const el = $('stCv');
+    if (cv >= 30) el.style.color = '#ff8585';
+    else if (cv >= 15) el.style.color = '#ffd166';
+    else el.style.color = 'var(--cyan)';
+  }
+
   function handleReading(r) {
     if (state.calMode) { handleCalReading(r); return; }
 
@@ -1153,6 +1185,7 @@ tr.weak td:first-child{box-shadow:inset 3px 0 var(--amber)}
     state.field = buildField();
     drawSurface();
     updateAnomalySummary();
+    updateCvDisplay();
 
     if (state.scan.at >= state.per) {
       pauseForStakeMove();
@@ -1344,6 +1377,9 @@ tr.weak td:first-child{box-shadow:inset 3px 0 var(--amber)}
   }
   function maxFieldDepth() {
     return Math.max(1.0, state.spacing * 0.75);
+  }
+  function wennerK(a) {
+    return 2 * Math.PI * a;
   }
 
   function buildField() {
@@ -2207,7 +2243,7 @@ tr.weak td:first-child{box-shadow:inset 3px 0 var(--amber)}
     if (!obj || !obj.msg) return false;
     const msg = String(obj.msg);
 
-    if (msg.includes('SPILX_DELTA_ERT')) {
+    if (msg.includes('SPILX_4ERES') || msg.includes('SPILX_DELTA_ERT')) {
       toast('Cihaz Hazır', msg, 'info');
       return true;
     }
@@ -2411,6 +2447,7 @@ tr.weak td:first-child{box-shadow:inset 3px 0 var(--amber)}
     updateProgress();
     hidePrompt();
     updateAnomalySummary();
+    updateCvDisplay();
 
     const summary = buildScanSummary();
     state.scanSummary = summary;
@@ -2449,17 +2486,22 @@ tr.weak td:first-child{box-shadow:inset 3px 0 var(--amber)}
     const stations = groupStations();
     const payload = {
       device: 'SPIL-X 4E-RES',
-      version: '3.3',
+      version: '3.4',
       exportedAt: new Date().toISOString(),
       calibration: state.calibration,
       scan: {
+        array_type: 'Wenner',
         startStation: state.startStation,
         spacing: state.spacing,
+        a_spacing_m: state.spacing,
         step: state.step,
         stationsCount: state.count,
         perStation: state.per,
         mode: state.scan.mode,
         researchDepth: researchDepth(),
+        k_factor: wennerK(state.spacing),
+        current_source: 'nominal',
+        current_ma: null,
         completedStations: stations.length,
         totalReadings: state.readings.length,
         stationMeans: stations.map(s => ({
@@ -2491,10 +2533,14 @@ tr.weak td:first-child{box-shadow:inset 3px 0 var(--amber)}
     const stMap = new Map(stations.map(s => [s.station.toFixed(2), s]));
     const vals = state.readings.map(r => Number(r.g) || 0);
     const globalSt = robustStats(vals);
+    const kFactor = wennerK(state.spacing);
 
     const headers = [
       'index','time','timestamp','station_m','a0_v','a1_v','diff_v','voltage_x11_v',
-      'z_score','station_mean_v','status','transport','spacing_m','step_m','research_depth_m'
+      'z_score','station_mean_v','status','transport',
+      'array_type','a_spacing_m','k_factor','current_source','current_ma',
+      'sp_v','pol','recip_err_pct','rho_a_ohm_m',
+      'step_m','research_depth_m','cv_pct'
     ];
     const rows = [headers.join(';')];
 
@@ -2502,6 +2548,18 @@ tr.weak td:first-child{box-shadow:inset 3px 0 var(--amber)}
       const z = (Number(r.g) - globalSt.median) / globalSt.sigma;
       const status = z >= 2.4 ? 'YUKSEK_BOSLUK' : z <= -2.4 ? 'DUSUK_METAL' : Math.abs(z) >= 1.35 ? 'ZAYIF' : 'NORMAL';
       const stObj = stMap.get(Number(r.station).toFixed(2));
+      const stationCv = (() => {
+        const arr = state.readings
+          .filter(x => Number(x.station).toFixed(2) === Number(r.station).toFixed(2))
+          .map(x => Number(x.g))
+          .filter(Number.isFinite);
+        if (arr.length < 2) return '';
+        const m = avg(arr);
+        if (Math.abs(m) < 1e-9) return '';
+        const sd = Math.sqrt(arr.reduce((a, b) => a + Math.pow(b - m, 2), 0) / arr.length);
+        return ((sd / Math.abs(m)) * 100).toFixed(1);
+      })();
+
       const row = [
         i + 1,
         fmtTime(r.ts),
@@ -2515,9 +2573,18 @@ tr.weak td:first-child{box-shadow:inset 3px 0 var(--amber)}
         stObj ? stObj.mean.toFixed(3) : '',
         status,
         r.transport || '',
+        'Wenner',
         state.spacing,
+        kFactor.toFixed(3),
+        'nominal',
+        '',
+        '',
+        '',
+        '',
+        '',
         state.step,
-        researchDepth().toFixed(2)
+        researchDepth().toFixed(2),
+        stationCv
       ].map(csvEscape).join(';');
       rows.push(row);
     });
@@ -2739,6 +2806,7 @@ tr.weak td:first-child{box-shadow:inset 3px 0 var(--amber)}
     drawSurface();
     resetReadout();
     $('stDepth').textContent = researchDepth().toFixed(2) + ' m';
+    $('stCurrent').textContent = 'Nominal';
 
     if (window.bluetoothSerial) {
       listBtDevices();
